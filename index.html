@@ -188,6 +188,11 @@ nav .in{display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px)}
 @media(max-width:860px){.lgrid{grid-template-columns:minmax(0,1fr)}.lphoto{max-width:460px}}
 .sub{margin-top:clamp(80px,10vw,140px)}
 .sub>h2{margin-bottom:clamp(28px,4vw,48px)}
+.twint{display:flex;flex-wrap:wrap;gap:20px 56px;margin-top:clamp(28px,4vw,44px)}
+.tw{display:flex;align-items:center;gap:16px;color:var(--forest);text-decoration:none}
+.tw svg{flex:none;color:var(--willow)}
+.tw span{display:flex;flex-direction:column;font-size:18px;line-height:1.35}
+.tw b{font-family:var(--serif);font-weight:400;font-size:26px}
 .travel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
 .travel div{border-top:1px solid var(--ink);padding-top:20px}
 .travel h3{font-size:28px;margin-bottom:10px}
@@ -538,7 +543,11 @@ footer p{margin:0;color:rgba(245,241,232,.78)}
 <div class="wrap">
 <p class="kick rv">Geschenke</p>
 <h2 class="rv">Euer Kommen ist das schönste Geschenk</h2>
-<p class="lead rv" style="margin-top:24px">Wer uns trotzdem etwas schenken oder zu unserem Fest beisteuern möchte:<br>Twint: 079 812 04 87</p>
+<p class="lead rv" style="margin-top:24px">Wer uns trotzdem etwas schenken oder zu unserem Fest beisteuern möchte:</p>
+<div class="twint rv">
+<a class="tw" href="tel:+41798120487"><svg viewBox="0 0 48 48" width="58" height="58" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="12" r="5"/><path d="M17 11c0-7 14-7 14 0M15 14c-3 8-2 16 1 24M33 14c3 8 2 16-1 24"/><path d="M20 18l-4 14-6 13h28l-6-13-4-14"/><path d="M21 22h6"/></svg><span><b>Braut</b>Twint: 079 812 04 87</span></a>
+<a class="tw" href="tel:+41793632371"><svg viewBox="0 0 48 48" width="58" height="58" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="11" r="5"/><path d="M13 45V30c0-5 4-8 11-8s11 3 11 8v15"/><path d="M24 22v23M18 22l6 9 6-9"/><path d="M20 24l4 2 4-2-1 4h-6z"/></svg><span><b>Bräutigam</b>Twint: 079 363 23 71</span></a>
+</div>
 </div>
 </section>
 
