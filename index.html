@@ -683,7 +683,11 @@ $("hotelList").innerHTML = Object.keys(GROUPS).map(g => `<div class="hgrp"><h3 c
 }).join("") + `</div></div>`).join("");
 {
   /* Karte: schematisch, zwei Layouts (Handy hochkant, sonst breit) */
-  const lab = (x, y, t, a = "middle") => `<text class="lb" x="${x}" y="${y}" text-anchor="${a}" paint-order="stroke" stroke="#EAE3D5" stroke-width="4">${t}</text>`;
+  const lab = (x, y, t, a = "middle", wrap = false) => {
+    const k = wrap && t.length > 11 ? t.lastIndexOf(" ") : -1;
+    const tx = k > 0 ? `<tspan x="${x}" dy="0">${t.slice(0, k)}</tspan><tspan x="${x}" dy="15">${t.slice(k + 1)}</tspan>` : t;
+    return `<text class="lb" x="${x}" y="${y}" text-anchor="${a}" paint-order="stroke" stroke="#EAE3D5" stroke-width="4">${tx}</text>`;
+  };
   const LOC = "https://www.google.com/maps/place/La+Finestra+sul+Fiume/@45.357724,10.727433,722m";
   const LAY = {
     wide: {vb: "0 130 800 340", h: 340, y0: 130, w: 800,
@@ -695,15 +699,15 @@ $("hotelList").innerHTML = Object.keys(GROUPS).map(g => `<div class="hgrp"><h3 c
       pin: [296, 208, 322, 218],
       S: [{x:250, y:300, dy:34, t:"Shuttle Borghetto"}, {x:640, y:300, dy:34, t:"Shuttle Valeggio"}],
       pos: [[350,350],[150,250],[150,350],[350,250],[570,350],[720,240],[710,370],[600,250]], ld: 31},
-    tall: {vb: "0 0 360 440", h: 440, y0: 0, w: 360, side: true, fs: 19,
-      river: "M22,0 C34,70 10,150 22,230 C34,310 12,380 22,420",
-      road: "",
-      el: [[95, 262, 84, 150], [265, 262, 84, 150]],
-      names: [[95, 428, "Borghetto", "middle"], [265, 428, "Valeggio sul Mincio", "middle"]],
-      mincio: "translate(44 40) rotate(90)",
-      pin: [95, 62, 122, 62],
-      S: [{x:55, y:172, t:"Shuttle Borghetto"}, {x:225, y:172, t:"Shuttle Valeggio"}],
-      pos: [[55,226],[55,273],[55,320],[55,367],[225,226],[225,273],[225,320],[225,367]], ld: 31}
+    tall: {vb: "0 50 380 420", h: 420, y0: 50, w: 380, fs: 22,
+      river: "M80,40 C100,120 70,200 90,262 C108,330 78,400 92,470",
+      road: "M95,260 C160,244 230,274 285,260",
+      el: [[95, 262, 90, 132], [285, 262, 90, 132]],
+      names: [[95, 436, "Borghetto", "middle"], [285, 440, "Valeggio sul Mincio", "middle"]],
+      mincio: "translate(56 110) rotate(90)",
+      pin: [140, 108, 162, 120],
+      S: [{x:95, y:262, dy:34, t:"Shuttle Borghetto"}, {x:285, y:262, dy:34, t:"Shuttle Valeggio"}],
+      pos: [[141,345],[49,185],[49,345],[141,185],[239,345],[331,185],[331,345],[239,185]], ld: 30}
   };
   const drawMap = () => {
     const L = LAY[matchMedia("(max-width: 640px)").matches ? "tall" : "wide"];
@@ -716,7 +720,7 @@ $("hotelList").innerHTML = Object.keys(GROUPS).map(g => `<div class="hgrp"><h3 c
     m += HOTELS.map((h, i) => {
       const [x, y] = L.pos[i];
       const url = h.url || "https://www.booking.com/searchresults.de.html?ss=" + encodeURIComponent(h.n + ", Valeggio sul Mincio");
-      return `<a class="pin" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(h.n)} öffnen"><g transform="translate(${x} ${y})"><circle r="13" fill="#596B4D" stroke="#F5F1E8" stroke-width="2.5"/><text class="n" y="4.5">${i + 1}</text></g>${L.side ? lab(x + 20, y + 5, esc(h.s), "start") : lab(x, y + L.ld, esc(h.s))}</a>`;
+      return `<a class="pin" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(h.n)} öffnen"><g transform="translate(${x} ${y})"><circle r="13" fill="#596B4D" stroke="#F5F1E8" stroke-width="2.5"/><text class="n" y="4.5">${i + 1}</text></g>${L.side ? lab(x + 20, y + 5, esc(h.s), "start") : lab(x, y + L.ld, esc(h.s), "middle", !!L.fs)}</a>`;
     }).join("");
     m += L.S.map(p => `<g transform="translate(${p.x} ${p.y})"><rect x="-13" y="-13" width="26" height="26" rx="5" fill="#A99B87" stroke="#F5F1E8" stroke-width="2.5"/><text class="n" y="4.5">S</text></g>` + (L.side ? lab(p.x + 20, p.y + 5, p.t, "start") : lab(p.x, p.y + p.dy, p.t))).join("");
     const [px, py, lx, ly] = L.pin;
