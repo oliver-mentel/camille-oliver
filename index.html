@@ -105,6 +105,12 @@ nav .in{display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px)}
 .blind{position:absolute;inset:0;border-radius:var(--ar);pointer-events:none;box-shadow:inset 0 0 0 4cqw var(--frame),inset 0 0 0 calc(4cqw + 1.5px) rgba(70,58,40,.32),inset 1.8cqw 2.4cqw 3cqw 4cqw rgba(40,32,20,.26),inset 0 0 0 1px rgba(110,92,62,.35)}
 .doors{position:absolute;inset:4cqw;display:flex;perspective:240cqw;perspective-origin:50% 100%;z-index:2}
 .door{position:relative;width:50%;height:100%;transform-style:preserve-3d;will-change:transform;--o:0}
+.win.mini{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.win.mini .door{transition:transform 1.6s cubic-bezier(.22,.7,.2,1)}
+.win.mini .door::after{transition:opacity 1.6s ease}
+html.wopen .win.mini .door.l{transform:rotateY(-104deg);--o:.97}
+html.wopen .win.mini .door.r{transform:rotateY(104deg);--o:.97}
+@media(prefers-reduced-motion:reduce){.win.mini .door{transition:none}}
 .door.l{transform-origin:0 50%}
 .door.r{transform-origin:100% 50%}
 .lever{transform-box:view-box;transform-origin:450.5px 845px;transform:rotate(calc(var(--h,0) * -1deg))}
@@ -885,6 +891,14 @@ const heroMove = () => {
   fades.forEach(e => { e.style.opacity = f; });
 };
 if (calm) setDoors(100);
+
+/* Ein Klick auf eines der kleinen Fenster öffnet (oder schliesst) alle kleinen Fenster */
+document.querySelectorAll(".win.mini").forEach(w => {
+  w.setAttribute("role", "button"); w.setAttribute("tabindex", "0"); w.setAttribute("aria-label", "Fenster öffnen oder schliessen");
+  const t = () => document.documentElement.classList.toggle("wopen");
+  w.addEventListener("click", t);
+  w.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); t(); } });
+});
 
 /* Navigation */
 const nav = $("nav");
