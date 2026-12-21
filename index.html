@@ -695,30 +695,30 @@ $("hotelList").innerHTML = Object.keys(GROUPS).map(g => `<div class="hgrp"><h3 c
       pin: [296, 208, 322, 218],
       S: [{x:250, y:300, dy:34, t:"Shuttle Borghetto"}, {x:640, y:300, dy:34, t:"Shuttle Valeggio"}],
       pos: [[350,350],[150,250],[150,350],[350,250],[570,350],[720,240],[710,370],[600,250]], ld: 31},
-    tall: {vb: "0 0 400 650", h: 650, y0: 0, w: 400,
-      river: "M150,0 C168,60 134,130 150,190 C166,250 136,310 152,370",
-      road: "M200,250 C250,310 150,380 200,450",
-      el: [[200, 235, 175, 105], [200, 505, 175, 105]],
-      names: [[20, 366, "Borghetto", "start"], [20, 636, "Valeggio sul Mincio", "start"]],
-      mincio: "translate(172 22) rotate(90)",
-      pin: [215, 78, 240, 76],
-      S: [{x:200, y:235, dy:-24, t:"Shuttle Borghetto"}, {x:200, y:470, dy:36, t:"Shuttle Valeggio"}],
-      pos: [[320,275],[80,190],[80,275],[320,190],[80,535],[325,440],[320,545],[75,440]], ld: 31}
+    tall: {vb: "0 0 360 440", h: 440, y0: 0, w: 360, side: true, fs: 19,
+      river: "M22,0 C34,70 10,150 22,230 C34,310 12,380 22,420",
+      road: "",
+      el: [[95, 262, 84, 150], [265, 262, 84, 150]],
+      names: [[95, 428, "Borghetto", "middle"], [265, 428, "Valeggio sul Mincio", "middle"]],
+      mincio: "translate(44 40) rotate(90)",
+      pin: [95, 62, 122, 62],
+      S: [{x:55, y:172, t:"Shuttle Borghetto"}, {x:225, y:172, t:"Shuttle Valeggio"}],
+      pos: [[55,226],[55,273],[55,320],[55,367],[225,226],[225,273],[225,320],[225,367]], ld: 31}
   };
   const drawMap = () => {
     const L = LAY[matchMedia("(max-width: 640px)").matches ? "tall" : "wide"];
     let m = `<rect y="${L.y0}" width="${L.w}" height="${L.h}" rx="6" fill="#EAE3D5"/>`;
     m += `<path d="${L.river}" fill="none" stroke="#879D9A" stroke-width="22" stroke-linecap="round" opacity=".55"/>`;
-    m += `<path d="${L.road}" fill="none" stroke="#A99B87" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>`;
+    if (L.road) m += `<path d="${L.road}" fill="none" stroke="#A99B87" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>`;
     m += L.el.map(([cx, cy, rx, ry]) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#A5AD91" opacity=".22"/>`).join("");
-    m += L.names.map(([x, y, t, a]) => `<text x="${x}" y="${y}" text-anchor="${a}" class="mt">${t}</text>`).join("");
+    m += L.names.map(([x, y, t, a]) => `<text x="${x}" y="${y}" text-anchor="${a}" class="mt"${L.fs ? ` style="font-size:${L.fs}px"` : ""}>${t}</text>`).join("");
     m += `<text class="ml" text-anchor="middle" transform="${L.mincio}">Mincio</text>`;
     m += HOTELS.map((h, i) => {
       const [x, y] = L.pos[i];
       const url = h.url || "https://www.booking.com/searchresults.de.html?ss=" + encodeURIComponent(h.n + ", Valeggio sul Mincio");
-      return `<a class="pin" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(h.n)} öffnen"><g transform="translate(${x} ${y})"><circle r="13" fill="#596B4D" stroke="#F5F1E8" stroke-width="2.5"/><text class="n" y="4.5">${i + 1}</text></g>${lab(x, y + L.ld, esc(h.s))}</a>`;
+      return `<a class="pin" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(h.n)} öffnen"><g transform="translate(${x} ${y})"><circle r="13" fill="#596B4D" stroke="#F5F1E8" stroke-width="2.5"/><text class="n" y="4.5">${i + 1}</text></g>${L.side ? lab(x + 20, y + 5, esc(h.s), "start") : lab(x, y + L.ld, esc(h.s))}</a>`;
     }).join("");
-    m += L.S.map(p => `<g transform="translate(${p.x} ${p.y})"><rect x="-13" y="-13" width="26" height="26" rx="5" fill="#A99B87" stroke="#F5F1E8" stroke-width="2.5"/><text class="n" y="4.5">S</text></g>` + lab(p.x, p.y + p.dy, p.t)).join("");
+    m += L.S.map(p => `<g transform="translate(${p.x} ${p.y})"><rect x="-13" y="-13" width="26" height="26" rx="5" fill="#A99B87" stroke="#F5F1E8" stroke-width="2.5"/><text class="n" y="4.5">S</text></g>` + (L.side ? lab(p.x + 20, p.y + 5, p.t, "start") : lab(p.x, p.y + p.dy, p.t))).join("");
     const [px, py, lx, ly] = L.pin;
     m += `<a class="pin" href="${LOC}" target="_blank" rel="noopener" aria-label="La Finestra sul Fiume öffnen"><g transform="translate(${px} ${py})"><path d="M0,0 C-22,-24 -22,-46 0,-46 C22,-46 22,-24 0,0Z" fill="#34483A" stroke="#F5F1E8" stroke-width="2.5" transform="translate(0 20) scale(1.15)"/><circle cy="-8" r="5" fill="#F5F1E8"/></g>${lab(lx, ly, "La Finestra sul Fiume", "start")}</a>`;
     $("mapsvg").setAttribute("viewBox", L.vb);
