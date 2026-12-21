@@ -108,8 +108,8 @@ nav .in{display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px)}
 .win.mini{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .win.mini .door{transition:transform 1.6s cubic-bezier(.22,.7,.2,1)}
 .win.mini .door::after{transition:opacity 1.6s ease}
-html.wopen .win.mini .door.l{transform:rotateY(-104deg);--o:.97}
-html.wopen .win.mini .door.r{transform:rotateY(104deg);--o:.97}
+.win.mini.open .door.l{transform:rotateY(-104deg);--o:.97}
+.win.mini.open .door.r{transform:rotateY(104deg);--o:.97}
 @media(prefers-reduced-motion:reduce){.win.mini .door{transition:none}}
 .door.l{transform-origin:0 50%}
 .door.r{transform-origin:100% 50%}
@@ -892,12 +892,17 @@ const heroMove = () => {
 };
 if (calm) setDoors(100);
 
-/* Ein Klick auf eines der kleinen Fenster öffnet (oder schliesst) alle kleinen Fenster */
-document.querySelectorAll(".win.mini").forEach(w => {
+/* Ein Klick auf ein kleines Fenster öffnet (oder schliesst) dieses Fenster zuerst, die übrigen folgen nacheinander */
+const minis = [...document.querySelectorAll(".win.mini")];
+let allOpen = false;
+const toggleAll = from => {
+  allOpen = !allOpen;
+  minis.forEach((w, i) => setTimeout(() => w.classList.toggle("open", allOpen), Math.abs(i - from) * 900));
+};
+minis.forEach((w, i) => {
   w.setAttribute("role", "button"); w.setAttribute("tabindex", "0"); w.setAttribute("aria-label", "Fenster öffnen oder schliessen");
-  const t = () => document.documentElement.classList.toggle("wopen");
-  w.addEventListener("click", t);
-  w.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); t(); } });
+  w.addEventListener("click", () => toggleAll(i));
+  w.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleAll(i); } });
 });
 
 /* Navigation */
