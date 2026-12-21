@@ -203,6 +203,17 @@ nav .in{display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px)}
 .travel p{color:var(--soft);margin:0 0 .6em}
 .travel.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:clamp(28px,4vw,48px)}
 @media(max-width:820px){.travel,.travel.two{grid-template-columns:minmax(0,1fr)}}
+.mapimg{position:relative;border-radius:6px;overflow:hidden;background:#EAE3D5}
+.mapimg img{display:block;width:100%;height:auto}
+.mpin{position:absolute;width:0;height:0;text-decoration:none;color:var(--char)}
+.mpin .mk{position:absolute;left:-15px;top:-15px;transition:transform .2s}
+.mpin .mk.loc{left:-19px;top:-19px}
+.mpin b{position:absolute;left:24px;top:-13px;white-space:nowrap;font:500 15px/1 var(--sans);background:rgba(245,241,232,.92);padding:6px 10px;border-radius:999px;box-shadow:0 1px 4px rgba(40,32,20,.2)}
+.mpin:hover b{background:var(--forest);color:var(--ivory)}
+@media(max-width:640px){.mpin b{font-size:12px;padding:5px 8px;left:20px;top:-11px}.mk{width:26px;height:26px;font-size:12px}.mpin .mk{left:-13px;top:-13px}.mpin .mk.loc{width:32px;height:32px;left:-16px;top:-16px}}
+.mk{width:30px;height:30px;border-radius:50%;background:#596B4D;border:2.5px solid #F5F1E8;color:#F5F1E8;font:600 13px/1 var(--sans);display:grid;place-items:center;box-shadow:0 2px 7px rgba(40,32,20,.3)}
+.mk.loc{width:38px;height:38px;background:#34483A}
+.mk.loc::after{content:"";width:11px;height:11px;border-radius:50%;background:#F5F1E8}
 .hmap{margin:clamp(28px,4vw,48px) 0 0}
 .hmap svg{display:block;width:100%;height:auto}
 .hmap .mt{font-family:var(--serif);font-style:italic;font-size:26px;fill:#34483A}
@@ -517,8 +528,8 @@ footer p{margin:0;color:rgba(245,241,232,.78)}
 <p class="kick rv">Übernachten</p>
 <h2 class="rv">Hotels in der Nähe</h2>
 <figure class="hmap rv" id="hmap">
-<svg id="mapsvg" viewBox="0 130 800 340" role="img" aria-label="Schematische Karte: Hotels in Borghetto und Valeggio sul Mincio, Hochzeitslocation und Shuttle-Abholorte"></svg>
-<div class="hleg"><span><i class="lg loc"></i>Hochzeitslocation</span><span><i class="lg shu"></i>Shuttle-Abholort (provisorisch)</span><span><i class="lg ho"></i>Hotel</span><a class="link" href="https://www.openstreetmap.org/?mlat=45.357724&amp;mlon=10.727433#map=15/45.3577/10.7274" target="_blank" rel="noopener">Auf OpenStreetMap ansehen</a></div>
+<div class="mapimg"><img src="fotos/karte.jpg" alt="Karte von Borghetto und Valeggio sul Mincio mit der Hochzeitslocation" width="2000" height="1064" loading="lazy"><div id="pins"></div></div>
+<div class="hleg"><span><i class="lg loc"></i>Hochzeitslocation</span><span><i class="lg ho"></i>Hotel</span><a class="link" href="https://www.google.com/maps/place/La+Finestra+sul+Fiume/@45.357724,10.727433,722m" target="_blank" rel="noopener">In Google Maps öffnen</a></div>
 </figure>
 <div class="hcols" id="hotelList"></div>
 <p class="small" style="margin-top:18px">Bucht am besten früh. Preise und Verfügbarkeit bitte beim Buchen prüfen.</p>
@@ -731,64 +742,17 @@ $("hotelList").innerHTML = Object.keys(GROUPS).map(g => `<div class="hgrp"><h3 c
   return `<a class="hrow rv" href="${esc(url)}" target="_blank" rel="noopener"><span class="num">${i + 1}</span><div><h3>${esc(h.n)}</h3></div><div class="meta"><b>${esc(h.t)}</b>${esc(h.x)}</div><span class="go">Buchen</span></a>`;
 }).join("") + `</div></div>`).join("");
 {
-  /* Karte: schematisch, zwei Layouts (Handy hochkant, sonst breit) */
-  const lab = (x, y, t, a = "middle", wrap = false) => {
-    const k = wrap && t.length > 11 ? t.lastIndexOf(" ") : -1;
-    const tx = k > 0 ? `<tspan x="${x}" dy="0">${t.slice(0, k)}</tspan><tspan x="${x}" dy="15">${t.slice(k + 1)}</tspan>` : t;
-    return `<text class="lb" x="${x}" y="${y}" text-anchor="${a}" paint-order="stroke" stroke="#EAE3D5" stroke-width="4">${tx}</text>`;
-  };
+  /* Karte: Bild der Gegend mit Markierungen (Position in Prozent des Bildes) */
   const LOC = "https://www.google.com/maps/place/La+Finestra+sul+Fiume/@45.357724,10.727433,722m";
-  const LAY = {
-    wide: {vb: "0 130 800 340", h: 340, y0: 130, w: 800,
-      river: "M232,0 C262,70 214,120 236,190 C256,250 214,300 244,350 C262,400 236,440 250,470",
-      road: "M250,302 C360,282 520,330 640,300",
-      el: [[250, 305, 150, 108], [640, 312, 140, 112]],
-      names: [[250, 436, "Borghetto", "middle"], [660, 446, "Valeggio sul Mincio", "middle"]],
-      mincio: "translate(262 120) rotate(90)",
-      pin: [296, 208, 322, 218],
-      S: [{x:250, y:300, dy:34, t:"Shuttle Borghetto"}, {x:640, y:300, dy:34, t:"Shuttle Valeggio"}],
-      main: "M0,205 C90,222 170,228 250,218 C400,200 520,224 640,248 C700,260 760,288 800,298",
-      streets: ["M150,250 C180,290 200,325 250,385", "M350,256 C334,300 322,345 300,405", "M150,396 C220,388 300,392 350,400", "M520,262 C580,272 650,274 760,266", "M580,232 C602,290 612,345 600,400", "M700,226 C690,290 706,352 716,405", "M560,410 C620,404 700,408 765,404", "M20,330 C60,345 110,352 150,332"],
-      paths: ["M262,262 C275,240 288,222 296,208", "M640,250 C560,225 460,190 420,160"],
-      green: [[345,160,44,17],[470,395,46,18],[60,420,50,18],[760,190,32,14]],
-      pos: [[350,350],[150,250],[150,350],[350,250],[570,350],[720,240],[710,370],[600,250]], ld: 31},
-    tall: {vb: "0 50 380 420", h: 420, y0: 50, w: 380, fs: 22,
-      river: "M80,40 C100,120 70,200 90,262 C108,330 78,400 92,470",
-      road: "M95,260 C160,244 230,274 285,260",
-      el: [[95, 262, 90, 132], [285, 262, 90, 132]],
-      names: [[95, 436, "Borghetto", "middle"], [285, 440, "Valeggio sul Mincio", "middle"]],
-      mincio: "translate(56 110) rotate(90)",
-      pin: [140, 108, 162, 120],
-      S: [{x:95, y:262, dy:34, t:"Shuttle Borghetto"}, {x:285, y:262, dy:34, t:"Shuttle Valeggio"}],
-      main: "M0,152 C90,162 130,150 190,154 C260,158 330,148 380,162",
-      streets: ["M50,170 C70,240 80,322 100,392", "M140,156 C130,250 136,334 150,396", "M40,320 C90,314 130,320 152,328", "M235,158 C246,240 240,332 250,396", "M335,160 C330,250 336,342 326,396", "M205,320 C258,314 312,320 368,314"],
-      paths: ["M108,226 C120,190 130,160 140,128", "M190,154 C196,140 210,130 230,118"],
-      green: [[205,105,34,14],[40,430,40,16],[330,430,36,14]],
-      pos: [[141,345],[49,185],[49,345],[141,185],[239,345],[331,185],[331,345],[239,185]], ld: 30}
-  };
-  const drawMap = () => {
-    const L = LAY[matchMedia("(max-width: 640px)").matches ? "tall" : "wide"];
-    let m = `<rect y="${L.y0}" width="${L.w}" height="${L.h}" rx="6" fill="#EAE3D5"/>`;
-    m += `<path d="${L.river}" fill="none" stroke="#879D9A" stroke-width="22" stroke-linecap="round" opacity=".55"/>`;
-    if (L.road) m += `<path d="${L.road}" fill="none" stroke="#A99B87" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>`;
-    m += L.el.map(([cx, cy, rx, ry]) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#A5AD91" opacity=".22"/>`).join("");
-    m += (L.green || []).map(([cx, cy, rx, ry]) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#8C9B6C" opacity=".28"/>`).join("");
-    m += `<g fill="none" stroke-linecap="round" stroke-linejoin="round">` + [L.main, ...(L.streets || [])].filter(Boolean).map((d, i) => `<path d="${d}" stroke="#D3C8B2" stroke-width="${i ? 8 : 11}"/><path d="${d}" stroke="#F8F5EE" stroke-width="${i ? 5.5 : 8}"/>`).join("") + (L.paths || []).map(d => `<path d="${d}" stroke="#A99B87" stroke-width="2" stroke-dasharray="1 6" opacity=".9"/>`).join("") + `</g>`;
-    m += L.names.map(([x, y, t, a]) => `<text x="${x}" y="${y}" text-anchor="${a}" class="mt"${L.fs ? ` style="font-size:${L.fs}px"` : ""}>${t}</text>`).join("");
-    m += `<text class="ml" text-anchor="middle" transform="${L.mincio}">Mincio</text>`;
-    m += HOTELS.map((h, i) => {
-      const [x, y] = L.pos[i];
-      const url = h.url || "https://www.booking.com/searchresults.de.html?ss=" + encodeURIComponent(h.n + ", Valeggio sul Mincio");
-      return `<a class="pin" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(h.n)} öffnen"><g transform="translate(${x} ${y})"><circle r="13" fill="#596B4D" stroke="#F5F1E8" stroke-width="2.5"/><text class="n" y="4.5">${i + 1}</text></g>${L.side ? lab(x + 20, y + 5, esc(h.s), "start") : lab(x, y + L.ld, esc(h.s), "middle", !!L.fs)}</a>`;
-    }).join("");
-    m += L.S.map(p => `<g transform="translate(${p.x} ${p.y})"><rect x="-13" y="-13" width="26" height="26" rx="5" fill="#A99B87" stroke="#F5F1E8" stroke-width="2.5"/><text class="n" y="4.5">S</text></g>` + (L.side ? lab(p.x + 20, p.y + 5, p.t, "start") : lab(p.x, p.y + p.dy, p.t))).join("");
-    const [px, py, lx, ly] = L.pin;
-    m += `<a class="pin" href="${LOC}" target="_blank" rel="noopener" aria-label="La Finestra sul Fiume öffnen"><g transform="translate(${px} ${py})"><path d="M0,0 C-22,-24 -22,-46 0,-46 C22,-46 22,-24 0,0Z" fill="#34483A" stroke="#F5F1E8" stroke-width="2.5" transform="translate(0 20) scale(1.15)"/><circle cy="-8" r="5" fill="#F5F1E8"/></g>${lab(lx, ly, "La Finestra sul Fiume", "start")}</a>`;
-    $("mapsvg").setAttribute("viewBox", L.vb);
-    $("mapsvg").innerHTML = m;
-  };
-  drawMap();
-  matchMedia("(max-width: 640px)").addEventListener("change", drawMap);
+  const PINS = [
+    {x: 43, y: 26, loc: true, t: "La Finestra sul Fiume", url: LOC},
+    {x: 34.15, y: 61.6, n: 2, h: HOTELS[1]},
+    {x: 76.5, y: 80.1, n: 5, h: HOTELS[4]}
+  ];
+  $("pins").innerHTML = PINS.map(p => {
+    const url = p.url || p.h.url, t = p.t || p.h.s;
+    return `<a class="mpin" style="left:${p.x}%;top:${p.y}%" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(t)} öffnen"><span class="mk${p.loc ? " loc" : ""}">${p.n || ""}</span><b>${esc(t)}</b></a>`;
+  }).join("");
 }
 $("steps").innerHTML = STEPS.map(s => `<li class="rv"><span class="t">${esc(s.t || "Zeit folgt")}</span><span class="dot"></span><div><h3>${esc(s.h)}</h3><p>${esc(s.p)}</p></div></li>`).join("");
 
