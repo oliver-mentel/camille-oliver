@@ -896,10 +896,25 @@ if (calm) setDoors(100);
 
 /* Ein Klick auf ein kleines Fenster öffnet nur dieses Fenster und startet den Klang des Gartens */
 const minis = [...document.querySelectorAll(".win.mini")];
+let fadeId = 0;
+const fadeTo = (v, ms, done) => {
+  const id = ++fadeId, v0 = au.volume, t0 = performance.now();
+  const step = t => {
+    if (id !== fadeId) return;
+    const k = Math.max(0, Math.min(1, (t - t0) / ms));
+    au.volume = Math.max(0, Math.min(1, v0 + (v - v0) * k));
+    if (k < 1) requestAnimationFrame(step); else if (done) done();
+  };
+  requestAnimationFrame(step);
+};
 const toggleWin = w => {
   const open = w.classList.toggle("open");
-  if (open) { if (au.paused) play(); }
-  else if (!minis.some(m => m.classList.contains("open"))) au.pause();
+  if (open) {
+    if (au.paused) { au.volume = 0; play(); }
+    fadeTo(1, 1500);
+  } else if (!minis.some(m => m.classList.contains("open"))) {
+    fadeTo(0, 1200, () => au.pause());
+  }
 };
 minis.forEach(w => {
   w.setAttribute("role", "button"); w.setAttribute("tabindex", "0"); w.setAttribute("aria-label", "Fenster öffnen oder schliessen");
@@ -954,11 +969,12 @@ au.addEventListener("pause", () => showState(false));
 au.addEventListener("ended", () => showState(false));
 au.addEventListener("error", () => pbs.forEach(b => { b.hidden = true; }));
 const play = async () => { try { au.currentTime = 0; await au.play(); } catch {} };
+au.addEventListener("pause", () => { fadeId++; au.volume = 1; });
 const ready = () => pbs.forEach(b => { b.hidden = false; });
 if (au.readyState >= 1) ready(); else au.addEventListener("loadedmetadata", ready, {once: true});
 /* Beim ersten Scrollen versuchen (Browser erlauben es nicht überall; sonst bleibt es beim Knopf) */
 let tried = false;
-const autoTry = () => { if (tried) return; if (scrollY < 80) return; tried = true; removeEventListener("scroll", autoTry); if (au.paused) au.play().catch(() => {}); };
+const autoTry = () => { if (tried) return; if (scrollY < 80) return; tried = true; removeEventListener("scroll", autoTry); if (au.paused) { au.volume = 0; au.play().then(() => fadeTo(1, 1500)).catch(() => { au.volume = 1; }); } };
 addEventListener("scroll", autoTry, {passive: true});
 pbs.forEach(b => b.addEventListener("click", () => { if (!au.paused) au.pause(); else play(); }));
 
