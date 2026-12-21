@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Camille &amp; Oliver</title>
-<meta name="claude:search" content="Hochzeitswebseite «Under the Weeping Willows» für eine Gartenhochzeit am Fluss in Italien. Zum Start steht man vor einem hohen weissen Bogenfenster mit Sprossen und Messinggriffen; beim Scrollen öffnen sich die zwei Flügel und man tritt in den Garten mit Trauerweiden. Danach folgen Einladung, Wochenende, Ablauf, Location mit Fotos und Hotels, Dresscode, Geschenke und Trauzeugen, Anmeldung mit Essenswünschen und Shuttle. Warmes Elfenbein, Weidengrün und Waldgrün. Auch: Wedding Website, RSVP-Seite, Hochzeitshomepage.">
+<meta name="claude:search" content="Hochzeitswebseite «Under the Weeping Willows» für eine Gartenhochzeit am Fluss in Italien. Zum Start steht man vor einem hohen weissen Bogenfenster mit Sprossen und Messinggriffen; beim Scrollen öffnen sich die zwei Flügel und man tritt in den Garten mit Trauerweiden. Danach folgen Einladung, Wochenende, Ablauf, Location mit Fotos und Hotels, Dresscode, Geschenke, Trauzeug*innen, Anmeldung mit Essenswünschen und Shuttle. Warmes Elfenbein, Weidengrün und Waldgrün. Auch: Wedding Website, RSVP-Seite, Hochzeitshomepage.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23596B4D'/%3E%3Cpath d='M20 50V30a12 12 0 0 1 24 0v20z' fill='%23F5F1E8'/%3E%3Cpath d='M32 18v32M20 34h24' stroke='%23596B4D' stroke-width='2.5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -377,7 +377,6 @@ footer p{margin:0;color:rgba(245,241,232,.78)}
 <a href="#anreise">Anreise</a>
 <a href="#hotels">Hotels</a>
 <a href="#dresscode">Dresscode</a>
-<a class="opt" href="#geschenke">Geschenke</a>
 <a href="#anmeldung">Anmeldung</a>
 </div>
 <button class="snd" type="button" id="play2" aria-pressed="false" hidden><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Atmosphäre</span></button>
@@ -529,9 +528,16 @@ footer p{margin:0;color:rgba(245,241,232,.78)}
 
 <section id="geschenke" class="band" style="background:var(--cream)">
 <div class="wrap">
-<p class="kick rv">Geschenke &amp; Trauzeugen</p>
+<p class="kick rv">Geschenke</p>
 <h2 class="rv">Euer Kommen ist das schönste Geschenk</h2>
-<p class="lead rv" style="margin-top:24px">Wer uns trotzdem etwas schenken oder zu unserem Fest beisteuern möchte: Unsere Trauzeugen helfen euch gern weiter.</p>
+<p class="lead rv" style="margin-top:24px">Wer uns trotzdem etwas schenken oder zu unserem Fest beisteuern möchte: Unsere Trauzeug*innen helfen euch gern weiter.</p>
+</div>
+</section>
+
+<section id="trauzeugen" class="band" style="background:var(--ivory)">
+<div class="wrap">
+<p class="kick rv">Trauzeug*innen</p>
+<h2 class="rv">Eure Ansprechpersonen</h2>
 <div class="travel two">
 <div class="rv"><h3>Avril Mentel Bosmans</h3><p>Trauzeugin<br><a class="link" href="tel:+41797138018">079 713 80 18</a></p></div>
 <div class="rv"><h3>Kiril Orlov</h3><p>Trauzeuge<br><a class="link" href="tel:+41774386903">077 438 69 03</a></p></div>
@@ -882,7 +888,7 @@ if (calm) setDoors(100);
 /* Navigation */
 const nav = $("nav");
 const navLinks = [...document.querySelectorAll("#links a")];
-const MAP = {einladung: "tag", tag: "tag", location: "location", ablauf: "ablauf", anreise: "anreise", shuttle: "anreise", hotels: "hotels", dresscode: "dresscode", geschenke: "geschenke", anmeldung: "anmeldung"};
+const MAP = {einladung: "tag", tag: "tag", location: "location", ablauf: "ablauf", anreise: "anreise", shuttle: "anreise", hotels: "hotels", dresscode: "dresscode", anmeldung: "anmeldung"};
 const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + MAP[e.target.id])); }), {rootMargin: "-45% 0px -50% 0px"});
 Object.keys(MAP).forEach(id => spy.observe($(id)));
 
