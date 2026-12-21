@@ -145,8 +145,9 @@ nav .in{display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px)}
 .inv .kick::after{content:"";width:40px;height:1px;background:currentColor}
 .inv h2{font-size:clamp(40px,6vw,80px);font-style:italic;line-height:1.02}
 .inv .lead{margin:clamp(24px,3vw,40px) auto 0;color:var(--char)}
-.sig{font-family:var(--serif);font-size:28px;font-style:italic;margin:24px 0 6px}
-.count{font-size:15px;color:var(--soft);margin:0 0 clamp(20px,3vw,36px)}
+.sig{display:flex;flex-direction:column;align-items:center;gap:14px;margin:clamp(28px,4vw,44px) 0 clamp(18px,2.5vw,26px)}
+.sig .inscr{font-size:clamp(20px,5.2vw,32px)}
+.count{font-size:15px;color:var(--soft);margin:0 0 clamp(32px,4.5vw,56px)}
 .count b{font-family:var(--serif);font-weight:500;font-size:24px;color:var(--ink)}
 .wide{margin:clamp(56px,8vw,110px) auto 0;width:min(560px,86vw);aspect-ratio:3/4;max-height:86svh;border-radius:999px 999px 0 0;overflow:hidden;position:relative;box-shadow:0 2.4vw 5vw -2vw rgba(52,72,58,.35)}
 .wide img{position:absolute;left:0;top:-5%;width:100%;height:110%;object-fit:cover;display:block}
@@ -427,7 +428,7 @@ footer p{margin:0;color:rgba(245,241,232,.78)}
 <p class="kick rv">Einladung</p>
 <h2 class="rv">Under the Weeping Willows</h2>
 <p class="lead rv">Am 27. Mai 2028 sagen wir Ja, im Garten von La Finestra sul Fiume, unter den Weiden am Mincio. Wir würden uns sehr freuen, diesen Tag mit euch zu feiern.</p>
-<p class="sig rv">Camille &amp; Oliver</p>
+<p class="sig rv"><span class="inscr">Camille <span class="amp">&amp;</span> Oliver</span><span class="hdate">27.05.2028</span></p>
 <p class="count rv" id="countdown">Noch <b id="days"></b> <span id="daysLabel">Tage</span></p>
 </div>
 <div class="win mini rv"><div class="surround"><span class="key"></span></div><div class="jamb"></div><div class="reveal"><img id="invimg" src="fotos/weide-ufer.jpg" alt="Eine Trauerweide hängt über den Mincio, daneben eine Wiese am Ufer" width="768" height="1024" loading="lazy"></div><div class="blind"></div><div class="doors"><div class="door l"><svg viewBox="0 0 460 1470" aria-hidden="true"><use href="#sDoor"/></svg><i class="edge"></i></div><div class="door r"><svg viewBox="0 0 460 1470" aria-hidden="true"><use href="#sDoor"/></svg><i class="edge"></i></div></div><div class="sill"></div></div>
