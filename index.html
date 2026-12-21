@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Camille &amp; Oliver</title>
-<meta name="claude:search" content="Hochzeitswebseite «Under the Weeping Willows» für eine Gartenhochzeit am Fluss in Italien. Zum Start steht man vor einem hohen weissen Bogenfenster mit Sprossen und Messinggriffen; beim Scrollen öffnen sich die zwei Flügel und man tritt in den Garten mit Trauerweiden. Danach folgen Einladung, Wochenende, Ablauf, Location mit Fotos und Hotels, Dresscode, Anmeldung mit Essenswünschen und ein Abschnitt über das Paar. Warmes Elfenbein, Weidengrün und Waldgrün. Auch: Wedding Website, RSVP-Seite, Hochzeitshomepage.">
+<meta name="claude:search" content="Hochzeitswebseite «Under the Weeping Willows» für eine Gartenhochzeit am Fluss in Italien. Zum Start steht man vor einem hohen weissen Bogenfenster mit Sprossen und Messinggriffen; beim Scrollen öffnen sich die zwei Flügel und man tritt in den Garten mit Trauerweiden. Danach folgen Einladung, Wochenende, Ablauf, Location mit Fotos und Hotels, Dresscode, Geschenke und Trauzeugen, Anmeldung mit Essenswünschen und Shuttle. Warmes Elfenbein, Weidengrün und Waldgrün. Auch: Wedding Website, RSVP-Seite, Hochzeitshomepage.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23596B4D'/%3E%3Cpath d='M20 50V30a12 12 0 0 1 24 0v20z' fill='%23F5F1E8'/%3E%3Cpath d='M32 18v32M20 34h24' stroke='%23596B4D' stroke-width='2.5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
@@ -376,6 +377,7 @@ footer p{margin:0;color:rgba(245,241,232,.78)}
 <a href="#anreise">Anreise</a>
 <a href="#hotels">Hotels</a>
 <a href="#dresscode">Dresscode</a>
+<a class="opt" href="#geschenke">Geschenke</a>
 <a href="#anmeldung">Anmeldung</a>
 </div>
 <button class="snd" type="button" id="play2" aria-pressed="false" hidden><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Atmosphäre</span></button>
@@ -482,17 +484,14 @@ footer p{margin:0;color:rgba(245,241,232,.78)}
 <div class="rv"><h3>Flugzeug</h3><p>Flughafen Verona (VRN), ca. 20 Minuten bis zur Location. Alternativ Bergamo, Mailand oder Venedig.</p></div>
 </div>
 </div>
-</div>
-</section>
-
-<section id="shuttle" class="band" style="background:var(--cream)">
-<div class="wrap">
+<div class="sub" id="shuttle">
 <p class="kick rv">Shuttle</p>
 <h2 class="rv">Wie kommt ihr zur Location</h2>
-<p class="lead rv" style="margin-top:24px">Am Hochzeitstag holt euch ein Shuttle ab und bringt euch zur Location und wieder zurück.</p>
+<p class="lead rv" style="margin-top:24px">Am Hochzeitstag holt euch ein Shuttle ab und bringt euch zur Location und wieder zurück. Ihr meldet euch dafür weiter unten bei der Anmeldung an.</p>
 <div class="travel two">
 <div class="rv"><h3>Valeggio sul Mincio</h3><p>Ca. 7 Minuten bis zur Location.<br>Abholort und Zeit folgen.</p></div>
 <div class="rv"><h3>Borghetto</h3><p>Ca. 4 Minuten bis zur Location.<br>Abholort und Zeit folgen.</p></div>
+</div>
 </div>
 </div>
 </section>
@@ -524,6 +523,18 @@ footer p{margin:0;color:rgba(245,241,232,.78)}
 <div class="rv"><h3>Farben</h3><p>Alle Farben sind willkommen. Weiss gehört der Braut.</p></div>
 <div class="rv"><h3>Wetter</h3><p>Wir hoffen auf einen warmen, sonnigen Sommertag. Am Abend kann es etwas kühler werden.</p></div>
 <div class="rv"><h3>Schuhe</h3><p>Für die Ladies: Hohe Schuhe sind willkommen! Weil wir auf einer Wiese feiern, könnten breitere Absätze etwas angenehmer sein.</p></div>
+</div>
+</div>
+</section>
+
+<section id="geschenke" class="band" style="background:var(--cream)">
+<div class="wrap">
+<p class="kick rv">Geschenke &amp; Trauzeugen</p>
+<h2 class="rv">Euer Kommen ist das schönste Geschenk</h2>
+<p class="lead rv" style="margin-top:24px">Wer uns trotzdem etwas schenken oder zu unserem Fest beisteuern möchte: Unsere Trauzeugen helfen euch gern weiter.</p>
+<div class="travel two">
+<div class="rv"><h3>Avril Mentel Bosmans</h3><p>Trauzeugin<br><a class="link" href="tel:+41797138018">079 713 80 18</a></p></div>
+<div class="rv"><h3>Kiril Orlov</h3><p>Trauzeuge<br><a class="link" href="tel:+41774386903">077 438 69 03</a></p></div>
 </div>
 </div>
 </section>
@@ -571,6 +582,16 @@ footer p{margin:0;color:rgba(245,241,232,.78)}
 <input type="text" id="wdname" name="wdname" autocomplete="off">
 <label for="wdbnamen" style="margin-top:12px">Begleitung (Vor- und Nachname)</label>
 <input type="text" id="wdbnamen" name="wdbnamen" autocomplete="off">
+</div>
+</fieldset>
+
+<fieldset id="fs-shuttle" style="margin-top:20px">
+<legend>Shuttle am Samstag</legend>
+<p class="info">Hin und zurück, auch für deine Begleitung</p>
+<div class="ch">
+<input type="radio" id="sh-v" name="shuttle" value="Valeggio"><label for="sh-v"><b>Valeggio</b><span>Ab Valeggio</span></label>
+<input type="radio" id="sh-b" name="shuttle" value="Borghetto"><label for="sh-b"><b>Borghetto</b><span>Ab Borghetto</span></label>
+<input type="radio" id="sh-n" name="shuttle" value="kein"><label for="sh-n"><b>Kein Shuttle</b><span>Wir kommen selbst</span></label>
 </div>
 </fieldset>
 
@@ -629,7 +650,7 @@ footer p{margin:0;color:rgba(245,241,232,.78)}
 <p class="kick" style="margin:0 0 10px">Nur für euch sichtbar</p>
 <h3>Eingegangene Antworten <span id="total"></span></h3>
 <div class="cnts" id="counts"></div>
-<table class="stack"><thead><tr><th>Name</th><th>Kommt</th><th>Personen</th><th>Welcome Dinner</th><th>Essen</th><th>Allergien</th><th>Musik</th><th>Bemerkungen</th><th>Eingang</th></tr></thead><tbody id="list"></tbody></table>
+<table class="stack"><thead><tr><th>Name</th><th>Kommt</th><th>Personen</th><th>Welcome Dinner</th><th>Shuttle</th><th>Essen</th><th>Allergien</th><th>Musik</th><th>Bemerkungen</th><th>Eingang</th></tr></thead><tbody id="list"></tbody></table>
 <button class="btn ghost" type="button" id="export" style="margin-top:18px">Als Tabelle kopieren</button>
 <span class="small" id="exmsg" style="margin-left:10px"></span>
 </div>
@@ -861,7 +882,7 @@ if (calm) setDoors(100);
 /* Navigation */
 const nav = $("nav");
 const navLinks = [...document.querySelectorAll("#links a")];
-const MAP = {einladung: "tag", tag: "tag", location: "location", ablauf: "ablauf", anreise: "anreise", shuttle: "anreise", hotels: "hotels", dresscode: "dresscode", anmeldung: "anmeldung"};
+const MAP = {einladung: "tag", tag: "tag", location: "location", ablauf: "ablauf", anreise: "anreise", shuttle: "anreise", hotels: "hotels", dresscode: "dresscode", geschenke: "geschenke", anmeldung: "anmeldung"};
 const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + MAP[e.target.id])); }), {rootMargin: "-45% 0px -50% 0px"});
 Object.keys(MAP).forEach(id => spy.observe($(id)));
 
@@ -943,21 +964,22 @@ const collect = () => {
   const ja = val("kommt") === "ja";
   return { name: $("name").value.trim(), kommt: val("kommt"),
     begleit: ja ? +$("begleit").value : 0, bnamen: ja && $("begleit").value !== "0" ? $("bnamen").value.trim() : "",
-    wd: ja ? val("wd") : "", wdname: ja && val("wd") === "ja" ? $("wdname").value.trim() : "", wdbnamen: ja && val("wd") === "ja" ? $("wdbnamen").value.trim() : "", essen: ja ? val("essen") : "", allergien: ja ? $("allergien").value.trim() : "",
+    wd: ja ? val("wd") : "", wdname: ja && val("wd") === "ja" ? $("wdname").value.trim() : "", wdbnamen: ja && val("wd") === "ja" ? $("wdbnamen").value.trim() : "", essen: ja ? val("essen") : "", shuttle: ja ? val("shuttle") : "", allergien: ja ? $("allergien").value.trim() : "",
     essenb: ja && bnOK() ? val("essenb") : "", allergienb: ja && bnOK() ? $("allergienb").value.trim() : "",
     musik: ja ? $("musik").value.trim() : "", notes: $("notes").value.trim() };
 };
 const setR = (n, v) => { const r = form.querySelector(`input[name=${n}][value="${v}"]`); if (r) r.checked = true; };
 const fill = d => {
-  $("name").value = d.name || ""; setR("kommt", d.kommt); setR("wd", d.wd); setR("essen", d.essen); setR("essenb", d.essenb); $("allergienb").value = d.allergienb || ""; $("wdname").value = d.wdname || ""; $("wdbnamen").value = d.wdbnamen || ""; if (d.wdname) $("wdname").dataset.d = "1"; if (d.wdbnamen) $("wdbnamen").dataset.d = "1";
+  $("name").value = d.name || ""; setR("kommt", d.kommt); setR("wd", d.wd); setR("shuttle", d.shuttle); setR("essen", d.essen); setR("essenb", d.essenb); $("allergienb").value = d.allergienb || ""; $("wdname").value = d.wdname || ""; $("wdbnamen").value = d.wdbnamen || ""; if (d.wdname) $("wdname").dataset.d = "1"; if (d.wdbnamen) $("wdbnamen").dataset.d = "1";
   $("begleit").value = String(d.begleit || 0); $("bnamen").value = d.bnamen || ""; $("allergien").value = d.allergien || "";
   $("musik").value = d.musik || ""; $("notes").value = d.notes || ""; sync();
 };
 const jn = v => v === "ja" ? "Ja" : v === "nein" ? "Nein" : "–";
+const SHUT = {Valeggio: "Ab Valeggio", Borghetto: "Ab Borghetto", kein: "Kein Shuttle"};
 const ESSEN = {alles: "Alles", vegetarisch: "Vegetarisch", vegan: "Vegan"};
 const rowsOf = d => d.kommt === "ja" ? [
   ["Kommt", "Ja"], ["Personen", String(1 + (d.begleit || 0)) + (d.bnamen ? " (mit " + d.bnamen + ")" : "")],
-  ["Welcome Dinner", jn(d.wd) + (d.wd === "ja" && (d.wdname || d.wdbnamen) ? " (" + [d.wdname, d.wdbnamen].filter(Boolean).join(" und ") + ")" : "")], ["Essen", ESSEN[d.essen] || "–"], ["Allergien", d.allergien || "–"],
+  ["Welcome Dinner", jn(d.wd) + (d.wd === "ja" && (d.wdname || d.wdbnamen) ? " (" + [d.wdname, d.wdbnamen].filter(Boolean).join(" und ") + ")" : "")], ["Shuttle", SHUT[d.shuttle] || "–"], ["Essen", ESSEN[d.essen] || "–"], ["Allergien", d.allergien || "–"],
   ...(d.bnamen ? [["Essen Begleitung", ESSEN[d.essenb] || "–"], ["Allergien Begleitung", d.allergienb || "–"]] : []),
   ["Musikwunsch", d.musik || "–"], ["Bemerkungen", d.notes || "–"]
 ] : [["Kommt", "Nein"], ["Bemerkungen", d.notes || "–"]];
@@ -983,6 +1005,7 @@ form.addEventListener("submit", async e => {
   if (!d.name) miss.push("Name");
   if (!d.kommt) { miss.push("Zusage"); $("fs-kommt").classList.add("err"); }
   if (d.kommt === "ja" && !d.wd) { miss.push("Welcome Dinner"); $("fs-wd").classList.add("err"); }
+  if (d.kommt === "ja" && !d.shuttle) { miss.push("Shuttle"); $("fs-shuttle").classList.add("err"); }
   if (d.kommt === "ja" && !d.essen) { miss.push("Essen"); $("fs-essen").classList.add("err"); }
   if (d.kommt === "ja" && d.bnamen && !d.essenb) { miss.push("Essen der Begleitung"); $("fs-essenb").classList.add("err"); }
   if (miss.length) { say("Bitte füllt noch aus: " + miss.join(", ").replace(/, ([^,]*)$/, " und $1") + ".", "bad"); if (!d.name) $("name").focus(); return; }
@@ -1013,9 +1036,9 @@ const renderAdmin = list => {
     [sum(r => (r.essen === "vegetarisch") + (r.essenb === "vegetarisch")), "vegetarisch"], [sum(r => (r.essen === "vegan") + (r.essenb === "vegan")), "vegan"]
   ];
   $("counts").innerHTML = c.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join("");
-  $("list").innerHTML = rows.length ? rows.map(r => `<tr><td>${esc(r.name)}</td><td>${jn(r.kommt)}</td><td>${pers(r) || ""}${r.bnamen ? " (" + esc(r.bnamen) + ")" : ""}</td><td>${jn(r.wd)}</td><td>${esc(ESSEN[r.essen] || "")}${r.bnamen ? " / " + esc(ESSEN[r.essenb] || "–") : ""}</td><td>${esc(r.allergien)}${r.allergienb ? " / " + esc(r.allergienb) : ""}</td><td>${esc(r.musik)}</td><td>${esc(r.notes)}</td><td>${esc(fmt(r.at))}</td></tr>`).join("") : `<tr><td colspan="9">Noch keine Antworten.</td></tr>`;
+  $("list").innerHTML = rows.length ? rows.map(r => `<tr><td>${esc(r.name)}</td><td>${jn(r.kommt)}</td><td>${pers(r) || ""}${r.bnamen ? " (" + esc(r.bnamen) + ")" : ""}</td><td>${jn(r.wd)}</td><td>${esc(SHUT[r.shuttle] || "")}</td><td>${esc(ESSEN[r.essen] || "")}${r.bnamen ? " / " + esc(ESSEN[r.essenb] || "–") : ""}</td><td>${esc(r.allergien)}${r.allergienb ? " / " + esc(r.allergienb) : ""}</td><td>${esc(r.musik)}</td><td>${esc(r.notes)}</td><td>${esc(fmt(r.at))}</td></tr>`).join("") : `<tr><td colspan="10">Noch keine Antworten.</td></tr>`;
 };
-const exportRows = () => rows.map(r => ({"Name": r.name || "", "Kommt": jn(r.kommt), "Personen": String(pers(r)), "Begleitung": r.bnamen || "", "Welcome Dinner": jn(r.wd), "WD Name": r.wdname || "", "WD Begleitung": r.wdbnamen || "", "Essen": ESSEN[r.essen] || "", "Essen Begleitung": ESSEN[r.essenb] || "", "Allergien": r.allergien || "", "Allergien Begleitung": r.allergienb || "", "Musikwunsch": r.musik || "", "Bemerkungen": r.notes || "", "Eingang": fmt(r.at)}));
+const exportRows = () => rows.map(r => ({"Name": r.name || "", "Kommt": jn(r.kommt), "Personen": String(pers(r)), "Begleitung": r.bnamen || "", "Welcome Dinner": jn(r.wd), "Shuttle": SHUT[r.shuttle] || "", "WD Name": r.wdname || "", "WD Begleitung": r.wdbnamen || "", "Essen": ESSEN[r.essen] || "", "Essen Begleitung": ESSEN[r.essenb] || "", "Allergien": r.allergien || "", "Allergien Begleitung": r.allergienb || "", "Musikwunsch": r.musik || "", "Bemerkungen": r.notes || "", "Eingang": fmt(r.at)}));
 $("export").addEventListener("click", async () => {
   const data = exportRows(), head = Object.keys(data[0] || {"Name": ""});
   const clean = s => String(s ?? "").replace(/[\t\n\r]+/g, " ");
