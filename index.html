@@ -892,17 +892,17 @@ const heroMove = () => {
 };
 if (calm) setDoors(100);
 
-/* Ein Klick auf ein kleines Fenster öffnet (oder schliesst) dieses Fenster zuerst, die übrigen folgen nacheinander */
+/* Ein Klick auf ein kleines Fenster öffnet nur dieses Fenster und startet den Klang des Gartens */
 const minis = [...document.querySelectorAll(".win.mini")];
-let allOpen = false;
-const toggleAll = from => {
-  allOpen = !allOpen;
-  minis.forEach((w, i) => setTimeout(() => w.classList.toggle("open", allOpen), Math.abs(i - from) * 900));
+const toggleWin = w => {
+  const open = w.classList.toggle("open");
+  if (open) { if (au.paused) play(); }
+  else if (!minis.some(m => m.classList.contains("open"))) au.pause();
 };
-minis.forEach((w, i) => {
+minis.forEach(w => {
   w.setAttribute("role", "button"); w.setAttribute("tabindex", "0"); w.setAttribute("aria-label", "Fenster öffnen oder schliessen");
-  w.addEventListener("click", () => toggleAll(i));
-  w.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleAll(i); } });
+  w.addEventListener("click", () => toggleWin(w));
+  w.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleWin(w); } });
 });
 
 /* Navigation */
