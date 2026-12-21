@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camille &amp; Oliver</title>
+<meta name="claude:search" content="Hochzeitswebseite «Under the Weeping Willows» für eine Gartenhochzeit am Fluss in Italien. Zum Start steht man vor einem hohen weissen Bogenfenster mit Sprossen und Messinggriffen; beim Scrollen öffnen sich die zwei Flügel und man tritt in den Garten mit Trauerweiden. Danach folgen Einladung, Wochenende, Ablauf, Location mit Fotos und Hotels, Dresscode, Anmeldung mit Essenswünschen und ein Abschnitt über das Paar. Warmes Elfenbein, Weidengrün und Waldgrün. Auch: Wedding Website, RSVP-Seite, Hochzeitshomepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+/* Palette «Under the Weeping Willows» */
+:root{color-scheme:light;--ivory:#F5F1E8;--cream:#EAE3D5;--willow:#596B4D;--forest:#34483A;--sage:#A5AD91;--river:#879D9A;--taupe:#A99B87;--char:#343832;
+--ink:var(--forest);--soft:#5b6659;--line:rgba(52,72,58,.2);--frame:#F3EEE5;
+--serif:"Cormorant Garamond",Garamond,"Times New Roman",serif;--sans:"DM Sans","Helvetica Neue",Arial,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px;background:var(--ivory)}
+body{margin:0;background:var(--ivory);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+img{max-width:100%}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(38px,5vw,64px);letter-spacing:-.01em}
+h3{font-size:clamp(26px,2.6vw,34px)}
+p{margin:0 0 1em}
+a{color:inherit}
+.band{padding:clamp(72px,10vw,150px) max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.kick{font-size:14px;font-weight:500;margin:0 0 18px;display:flex;align-items:center;gap:14px;color:var(--willow)}
+.kick::before{content:"";width:40px;height:1px;background:currentColor}
+.lead{font-size:clamp(18px,1.6vw,21px);max-width:44ch;color:var(--soft)}
+.small{font-size:14px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:13px 28px;border:0;border-radius:999px;background:var(--forest);color:var(--ivory);font:500 16px var(--sans);text-decoration:none;cursor:pointer;transition:background .3s,transform .3s var(--ease)}
+.btn:hover{background:var(--willow)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
+.btn.ghost:hover{background:rgba(52,72,58,.06)}
+.link{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:500;text-decoration:none;border-bottom:1px solid currentColor;padding-top:6px;line-height:1.3}
+.link::after{content:"↗";font-size:14px}
+:focus-visible{outline:2px solid var(--willow);outline-offset:3px}
+
+/* Navigation: erscheint nach dem Fenster */
+nav{position:fixed;inset:0 0 auto;z-index:30;background:rgba(245,241,232,.9);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line);opacity:0;transform:translateY(-100%);transition:opacity .6s ease,transform .6s var(--ease)}
+nav.show{opacity:1;transform:none}
+nav .in{display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px)}
+.brand{font-family:var(--serif);font-size:24px;text-decoration:none;white-space:nowrap;padding-block:12px}
+.links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.links::-webkit-scrollbar{display:none}
+.links a{flex:none;text-decoration:none;font-size:15px;padding:18px 12px;position:relative;color:var(--soft)}
+.links a.on{color:var(--ink)}
+.links a::after{content:"";position:absolute;left:12px;right:12px;bottom:13px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.links a.on::after,.links a:hover::after{transform:none}
+.snd{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:inherit;font:500 14px var(--sans);cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}
+.snd{position:relative}
+.eq{display:inline-flex;align-items:center;gap:2px;height:16px}
+.eq i{width:2px;height:100%;background:currentColor;border-radius:1px;transform:scaleY(.22);animation:eqIdle 2.6s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:-.4s}.eq i:nth-child(3){animation-delay:-.8s}.eq i:nth-child(4){animation-delay:-1.2s}.eq i:nth-child(5){animation-delay:-1.6s}
+@keyframes eqIdle{0%,100%{transform:scaleY(.2)}50%{transform:scaleY(.5)}}
+.playing .eq i{animation:eq1 .8s ease-in-out infinite}
+.playing .eq i:nth-child(2){animation:eq2 1.1s ease-in-out infinite}.playing .eq i:nth-child(3){animation:eq1 .7s ease-in-out -.3s infinite}
+.playing .eq i:nth-child(4){animation:eq2 .95s ease-in-out -.5s infinite}.playing .eq i:nth-child(5){animation:eq1 1.2s ease-in-out -.2s infinite}
+@keyframes eq1{0%,100%{transform:scaleY(.3)}30%{transform:scaleY(1)}60%{transform:scaleY(.55)}80%{transform:scaleY(.85)}}
+@keyframes eq2{0%,100%{transform:scaleY(.6)}25%{transform:scaleY(.25)}55%{transform:scaleY(1)}75%{transform:scaleY(.4)}}
+.snd::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 1px var(--willow);opacity:0;pointer-events:none}
+.snd.playing::after{animation:ring 2.4s ease-out infinite}
+@keyframes ring{0%{opacity:.5;transform:scale(1)}100%{opacity:0;transform:scale(1.18,1.45)}}
+.links a{padding:18px 9px;font-size:14.5px}
+.links a::after{left:9px;right:9px}
+.snd{min-height:38px;padding:0 12px;font-size:13px}
+@media(max-width:1020px){.brand{font-size:20px}nav .in{gap:10px}.links a{padding:18px 7px;font-size:14px}.links a::after{left:7px;right:7px}}
+@media(max-width:820px){.brand{display:none}.links{margin-left:0;flex:1;justify-content:space-between}}
+@media(max-width:640px){.links a.opt{display:none}.links{justify-content:space-around}nav .in{gap:6px;padding:0 10px}.links a{padding:16px 4px;font-size:13px}.links a::after{left:4px;right:4px;bottom:11px}nav .snd span:last-child{display:none}nav .snd{padding:0 10px;min-height:36px}}
+@media(max-width:380px){.links a{font-size:12px;padding:16px 3px}.links a::after{left:3px;right:3px}}
+
+/* Start: das Fenster */
+.hero{position:relative;height:300svh;background:#ECE5D6}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#ECE5D6}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:0;padding:clamp(36px,6.5svh,64px) 0 0;--w:min(calc((100svh - 118px) / 1.8),88vw)}
+.wall{position:absolute;inset:0;background:
+ var(--dap,none) right top/auto 100% no-repeat,
+ linear-gradient(112deg,rgba(255,248,230,0) 18%,rgba(255,248,230,.55) 34%,rgba(255,248,230,0) 50%),
+ radial-gradient(ellipse 70% 60% at 30% 18%,rgba(255,252,244,.75),rgba(255,252,244,0) 70%),
+ linear-gradient(90deg,rgba(90,72,44,.09),rgba(90,72,44,0) 22%,rgba(90,72,44,0) 78%,rgba(90,72,44,.11)),
+ var(--noise,none),
+ #ECE5D6}
+.top{position:relative;display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.4svh,14px)}
+.hdate{margin:0;font:500 clamp(12px,1vw + 4px,15px)/1 var(--sans);letter-spacing:.32em;padding-left:.32em;color:var(--willow)}
+.inscr{position:relative;display:flex;align-items:center;gap:.3em;font-family:var(--serif);font-style:normal;font-weight:500;font-size:clamp(20px,min(6vw,2.2vw + 14px),36px);letter-spacing:.2em;text-transform:uppercase;line-height:1;margin:0;color:var(--forest);text-shadow:0 1px 0 rgba(255,255,255,.7);white-space:nowrap}
+.inscr .amp{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.25em;letter-spacing:0;text-transform:none;line-height:1;color:var(--willow);margin:0 .05em 0 -.1em}
+.inscr::before,.inscr::after{content:"";width:clamp(22px,4vw,56px);height:1px;background:linear-gradient(90deg,rgba(89,107,77,0),rgba(89,107,77,.6));margin:0 .5em 0 .3em;align-self:center}
+.inscr::after{transform:scaleX(-1);margin:0 .3em 0 .3em}
+@media(max-width:420px){.inscr::before,.inscr::after{width:14px;margin:0 .1em}}
+.win{position:relative;flex:none;width:var(--w);margin:calc(var(--w) * .125) 0 calc(var(--w) * .035);aspect-ratio:1000/1550;container-type:inline-size;--ar:50cqw 50cqw 0 0}
+.surround{position:absolute;inset:-8cqw -8cqw 0;border-radius:58cqw 58cqw 0 0;background:linear-gradient(105deg,#FAF7F1 0%,#F1EBE0 45%,#E4DCCD 100%);box-shadow:0 0 0 1px rgba(110,92,62,.14),1.6cqw 2.4cqw 4cqw -1cqw rgba(80,62,36,.26),3cqw 6cqw 10cqw -2cqw rgba(80,62,36,.16),inset 0 .5cqw .4cqw rgba(255,255,255,.8),inset -.6cqw 0 .8cqw rgba(110,92,62,.12)}
+.surround::after{content:"";position:absolute;inset:3.2cqw 3.2cqw 0;border-radius:54.8cqw 54.8cqw 0 0;box-shadow:0 0 0 1px rgba(110,92,62,.22),-.35cqw -.35cqw 0 0 rgba(255,255,255,.9),.4cqw .3cqw .6cqw rgba(80,62,36,.2)}
+.jamb{position:absolute;inset:-4.6cqw -4.6cqw 0;border-radius:54.6cqw 54.6cqw 0 0;background:linear-gradient(90deg,#C9BDA7 0%,#D8CEBB 8%,#E6DECF 30%,#E6DECF 70%,#D8CEBB 92%,#C9BDA7 100%);box-shadow:inset 0 3cqw 3.5cqw -1cqw rgba(60,46,26,.22),inset 0 0 0 1px rgba(110,92,62,.25),inset 2.4cqw 0 2.4cqw -1.4cqw rgba(60,46,26,.26),inset -2.4cqw 0 2.4cqw -1.4cqw rgba(60,46,26,.26)}
+.surround::before{content:"";position:absolute;inset:1.4cqw 1.4cqw 0;border-radius:56.6cqw 56.6cqw 0 0;border:1px solid rgba(110,92,62,.18);border-bottom:0}
+.key{position:absolute;left:50%;top:-1.4cqw;width:13cqw;height:12cqw;transform:translateX(-50%);background:linear-gradient(100deg,#FBF8F2,#EFE8DC 55%,#DED5C4);clip-path:polygon(0 0,100% 0,80% 100%,20% 100%);filter:drop-shadow(.4cqw .6cqw .5cqw rgba(80,62,36,.25))}
+.reveal{position:absolute;inset:0;border-radius:var(--ar);overflow:hidden;background:var(--sage)}
+.plane{position:absolute}
+.plane img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;display:block}
+.reveal>img{position:absolute;left:0;top:-5%;width:100%;height:110%;object-fit:cover;display:block}
+.win.mini{--w:min(440px,36vw);margin:calc(var(--w) * .12) auto calc(var(--w) * .16);justify-self:center}
+@media(max-width:860px){.win.mini{--w:min(420px,74vw)}}
+.reveal::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 80% 50% at 70% 10%,rgba(255,244,214,.28),rgba(255,244,214,0) 70%)}
+.blind{position:absolute;inset:0;border-radius:var(--ar);pointer-events:none;box-shadow:inset 0 0 0 4cqw var(--frame),inset 0 0 0 calc(4cqw + 1.5px) rgba(70,58,40,.32),inset 1.8cqw 2.4cqw 3cqw 4cqw rgba(40,32,20,.26),inset 0 0 0 1px rgba(110,92,62,.35)}
+.doors{position:absolute;inset:4cqw;display:flex;perspective:240cqw;perspective-origin:50% 100%;z-index:2}
+.door{position:relative;width:50%;height:100%;transform-style:preserve-3d;will-change:transform;--o:0}
+.door.l{transform-origin:0 50%}
+.door.r{transform-origin:100% 50%}
+.lever{transform-box:view-box;transform-origin:450.5px 845px;transform:rotate(calc(var(--h,0) * -1deg))}
+.door svg{display:block;width:100%;height:100%;overflow:visible}
+.door.r svg{transform:scaleX(-1)}
+.door::after{content:"";position:absolute;inset:0;border-radius:100% 0 0 0/31.3% 0 0 0;background:linear-gradient(90deg,rgba(255,255,255,.35),rgba(40,32,20,.3));opacity:calc(var(--o) * .55);pointer-events:none}
+.door.r::after{border-radius:0 100% 0 0/0 31.3% 0 0;background:linear-gradient(270deg,rgba(255,255,255,.35),rgba(40,32,20,.3))}
+.edge{position:absolute;top:0;bottom:0;width:2.4cqw;background:linear-gradient(90deg,#DCD3C2,#EFE9DE 60%,#D6CCBA)}
+.door.l .edge{right:0;transform-origin:100% 50%;transform:rotateY(-90deg)}
+.door.r .edge{left:0;transform-origin:0 50%;transform:rotateY(90deg)}
+.sill{position:absolute;left:-11cqw;right:-11cqw;top:100%;height:5cqw;border-radius:.6cqw;background:linear-gradient(180deg,#FCFAF5 0,#F3EDE2 28%,#E2D9C8 62%,#CFC4AF 100%);box-shadow:0 3cqw 3.6cqw -1.6cqw rgba(60,45,25,.42),.8cqw 1.2cqw 1.6cqw -1cqw rgba(60,45,25,.25),0 0 0 1px rgba(110,92,62,.16)}
+.sill::before{content:"";position:absolute;left:0;right:0;top:100%;height:2.2cqw;margin:0 1.2cqw;background:linear-gradient(180deg,#E6DECF,#D3C8B4);clip-path:polygon(0 0,100% 0,96% 100%,4% 100%)}
+.mist{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(180deg,rgba(245,241,232,0) 35%,rgba(245,241,232,.75) 78%,var(--ivory) 100%)}
+.fore{position:absolute;inset:0;pointer-events:none}
+.fw{position:absolute;top:-2%;height:78%;width:auto;overflow:visible}
+.fw.l{left:-2%}.fw.r{right:-2%}
+.sw{transform-box:view-box;animation:sway 9s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-1.1deg)}50%{transform:rotate(1.3deg)}}
+.hud{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:0 max(4vw,16px) clamp(16px,3svh,28px)}
+.hud .snd{background:rgba(245,241,232,.6);backdrop-filter:blur(6px)}
+.cue{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--soft)}
+.cue i{display:block;width:1px;height:40px;background:var(--soft);transform-origin:top;animation:cue 2.4s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@media(max-width:640px){.hero{height:250svh}.scene{--w:min(calc((100svh - 150px) / 1.705),86vw)}.inscr::before,.inscr::after{display:none}.sill{left:-7cqw;right:-7cqw}.fw{height:34%;top:-1%}.fw.l{left:-9%}.fw.r{right:-9%}.cue span{display:none}.hud{inset:0 0 auto;padding:10px 10px 0;justify-content:flex-end;align-items:flex-start}.hud .snd{width:44px;padding:0;justify-content:center}.hud .snd span:last-child{display:none}}
+
+/* Einladung */
+#einladung{background:var(--ivory);padding-bottom:0}
+.inv{max-width:980px;margin-inline:auto;text-align:center}
+.inv .kick{justify-content:center}
+.inv .kick::after{content:"";width:40px;height:1px;background:currentColor}
+.inv h2{font-size:clamp(40px,6vw,80px);font-style:italic;line-height:1.02}
+.inv .lead{margin:clamp(24px,3vw,40px) auto 0;color:var(--char)}
+.sig{font-family:var(--serif);font-size:28px;font-style:italic;margin:24px 0 6px}
+.count{font-size:15px;color:var(--soft);margin:0}
+.count b{font-family:var(--serif);font-weight:500;font-size:24px;color:var(--ink)}
+.wide{margin:clamp(56px,8vw,110px) auto 0;width:min(560px,86vw);aspect-ratio:3/4;max-height:86svh;border-radius:999px 999px 0 0;overflow:hidden;position:relative;box-shadow:0 2.4vw 5vw -2vw rgba(52,72,58,.35)}
+.wide img{position:absolute;left:0;top:-5%;width:100%;height:110%;object-fit:cover;display:block}
+
+/* Das Wochenende */
+#tag{background:var(--cream)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;margin-top:clamp(40px,5vw,72px);position:relative}
+.day{padding:clamp(8px,1vw,12px) clamp(20px,4vw,64px) 0}
+.day+.day{border-left:1px solid var(--line)}
+.day:first-child{padding-left:0}
+.day .num{font-family:var(--serif);font-size:clamp(72px,9vw,128px);line-height:.85;color:var(--willow);margin:0}
+.day .wd{font-size:15px;color:var(--soft);margin:10px 0 22px}
+.day h3{margin-bottom:12px}
+.day p{max-width:38ch}
+.day .links2{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:6px}
+.opt{display:inline-block;font-size:14px;color:var(--willow);margin-bottom:12px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.day{padding:0}.day+.day{border-left:0;border-top:1px solid var(--line);padding-top:40px;margin-top:40px}}
+
+/* Ablauf */
+#ablauf{background:var(--cream)}
+.tl{position:relative;max-width:820px;margin:clamp(40px,5vw,72px) auto 0}
+.branch{position:absolute;left:calc(9em + 30px);top:-30px;height:calc(100% + 60px);width:60px;transform:translateX(-50%);overflow:visible}
+.tl ol{list-style:none;margin:0;padding:0;display:grid;gap:clamp(30px,4vw,50px)}
+.tl li{display:grid;grid-template-columns:9em 60px minmax(0,1fr);align-items:start}
+.tl .t{justify-self:end;text-align:left;font-size:14px;color:var(--soft);padding-top:12px;white-space:pre-line;line-height:1.35}
+.tl .dot{justify-self:center;width:13px;height:13px;border-radius:50%;background:var(--ivory);border:1px solid var(--willow);margin-top:14px;position:relative;z-index:1}
+.tl h3{font-size:clamp(28px,3vw,38px)}
+.tl p{margin:4px 0 0;color:var(--soft)}
+.tl .note{text-align:center;margin-top:clamp(32px,4vw,48px)}
+@media(max-width:600px){.tl li{grid-template-columns:44px minmax(0,1fr)}.tl .t{grid-column:2;grid-row:1;justify-self:start;text-align:left;padding:0}.tl .dot{grid-column:1;grid-row:1/3}.tl li>div{grid-column:2}.branch{left:22px}}
+
+/* Location */
+#location{background:var(--ivory)}
+.lgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.lphoto{margin:0;aspect-ratio:4/5;border-radius:999px 999px 0 0;overflow:hidden;position:relative;background:var(--sage)}
+.lphoto img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;display:block}
+.addr{font-family:var(--serif);font-size:24px;line-height:1.3;margin:28px 0 14px}
+.links2{display:flex;flex-wrap:wrap;gap:6px 28px}
+@media(max-width:860px){.lgrid{grid-template-columns:minmax(0,1fr)}.lphoto{max-width:460px}}
+.sub{margin-top:clamp(80px,10vw,140px)}
+.sub>h2{margin-bottom:clamp(28px,4vw,48px)}
+.travel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.travel div{border-top:1px solid var(--ink);padding-top:20px}
+.travel h3{font-size:28px;margin-bottom:10px}
+.travel p{color:var(--soft);margin:0 0 .6em}
+.travel.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:clamp(28px,4vw,48px)}
+@media(max-width:820px){.travel,.travel.two{grid-template-columns:minmax(0,1fr)}}
+.hmap{margin:clamp(28px,4vw,48px) 0 0}
+.hmap svg{display:block;width:100%;height:auto}
+@media(max-width:700px){.hmap{overflow-x:auto;-webkit-overflow-scrolling:touch}.hmap svg{min-width:640px}.hleg{position:sticky;left:0}}
+.hmap .mt{font-family:var(--serif);font-style:italic;font-size:26px;fill:#34483A}
+.hmap .ml{font-family:var(--serif);font-style:italic;font-size:16px;fill:#4f6663}
+.hmap .lb{font-family:var(--sans);font-size:15px;fill:#343832}
+.hmap .n{font-family:var(--sans);font-size:14px;font-weight:600;fill:#F5F1E8;text-anchor:middle}
+.hleg{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:14px;font-size:14px;color:var(--soft)}
+.hleg span{display:inline-flex;align-items:center;gap:8px}
+.lg{display:inline-block;width:14px;height:14px}
+.lg.ho{border-radius:50%;background:#596B4D}
+.lg.shu{border-radius:3px;background:#A99B87}
+.lg.loc{background:#34483A;border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
+.hmap a.pin{cursor:pointer;outline:none}
+.hmap a.pin circle,.hmap a.pin path{transition:fill .25s}
+.hmap a.pin:hover circle,.hmap a.pin:focus-visible circle{fill:#34483A}
+.hmap a.pin:hover .lb,.hmap a.pin:focus-visible .lb{fill:#34483A;text-decoration:underline}
+.hcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px);margin-top:clamp(32px,4vw,56px)}
+.hgrp>h3{font-size:clamp(30px,3.4vw,44px);font-style:italic;margin-bottom:14px}
+.hgrp .hlist{border-top:1px solid var(--ink)}
+.hgrp .hrow{grid-template-columns:34px minmax(0,1fr) auto;gap:6px 16px;padding:16px 0}
+.hgrp .hrow h3{font-size:clamp(21px,2vw,26px)}
+.hgrp .hrow .meta b{font-size:14px}
+.hgrp .hrow .meta{font-size:14px;grid-column:2}
+.hgrp .hrow .go{grid-column:3;grid-row:1/3;padding:8px 14px;min-height:40px}
+.hgrp .hrow .num{grid-row:1/3;width:28px;height:28px;border-radius:50%;background:var(--willow);color:var(--ivory);display:grid;place-items:center;font-size:13px;font-weight:600}
+@media(max-width:860px){.hcols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.hgrp .hrow{grid-template-columns:34px minmax(0,1fr)}.hgrp .hrow .go{grid-column:2;grid-row:auto;justify-self:start}.hgrp .hrow .meta{grid-column:2}}
+.hlist{border-top:1px solid var(--ink)}
+.hrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:8px 32px;align-items:center;padding:clamp(18px,2.2vw,28px) 0;border-bottom:1px solid var(--line);text-decoration:none;transition:none}
+.hrow:hover .go{background:var(--forest);color:var(--ivory);box-shadow:none}
+.hrow h3{font-size:clamp(26px,3vw,40px)}
+.hrow .meta{font-size:15px;color:var(--soft)}
+.hrow .meta b{display:block;color:var(--ink);font-weight:500;font-size:16px}
+.hrow .go{transition:background .25s,color .25s;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;box-shadow:inset 0 0 0 1px currentColor;font-weight:500;white-space:nowrap}
+.hrow .go::after{content:"↗"}
+@media(max-width:760px){.hrow{grid-template-columns:minmax(0,1fr)}.hrow .go{justify-self:start;margin-top:6px}}
+
+/* Dresscode */
+#dresscode{background:var(--forest);color:var(--ivory)}
+#dresscode .kick{color:var(--sage)}
+#dresscode .lead{color:rgba(245,241,232,.82)}
+.dgrid{display:block;max-width:760px}
+.dgrid h2{font-size:clamp(52px,8vw,120px);font-style:italic;line-height:.95}
+.sw-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;height:clamp(180px,24vw,300px)}
+.sw-row figure{margin:0;display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
+.sw-row b{display:block;flex:1;border-radius:999px 999px 2px 2px}
+.sw-row figcaption{font-size:13px;color:rgba(245,241,232,.78)}
+.sw-row .no b{background:#F7F6F1;position:relative;overflow:hidden}
+.sw-row .no b::after{content:"";position:absolute;left:50%;top:-10%;width:1.5px;height:120%;background:#B5594B;transform:rotate(28deg)}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:clamp(48px,6vw,88px)}
+.notes div{border-top:1px solid rgba(245,241,232,.35);padding-top:18px}
+.notes h3{font-size:28px;margin-bottom:8px}
+.notes p{margin:0;color:rgba(245,241,232,.82)}
+@media(max-width:860px){.dgrid,.notes{grid-template-columns:minmax(0,1fr)}.sw-row{grid-template-columns:repeat(3,minmax(0,1fr));height:auto}.sw-row b{flex:none;height:110px}}
+
+/* Anmeldung */
+#anmeldung{background:var(--ivory)}
+.rs{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(36px,6vw,96px);align-items:start}
+.rs .lead{margin-top:24px}
+.rsw .win.mini{--w:min(340px,28vw);margin:clamp(44px,5vw,72px) 0 calc(var(--w)*.16);justify-self:start}
+.rsimg{margin-top:clamp(28px,4vw,48px);width:min(100%,320px);aspect-ratio:3/4;border-radius:999px 999px 0 0;overflow:hidden}
+.rsimg img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:900px){.rs{grid-template-columns:minmax(0,1fr)}.rsw{display:none}}
+form,.done{background:var(--cream);padding:clamp(24px,4vw,52px);display:grid;gap:8px;border-radius:2px}
+label,legend{font-weight:500;font-size:16px}
+input[type=text],textarea,select{width:100%;font:16px var(--sans);color:var(--ink);background:var(--ivory);border:1px solid var(--line);border-radius:2px;padding:13px 15px;min-height:50px}
+select{appearance:none;background:var(--ivory) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2334483A' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 16px center;padding-right:40px}
+textarea{resize:vertical}
+input[type=text]:focus,textarea:focus,select:focus{border-color:var(--willow);outline:none;box-shadow:0 0 0 3px rgba(89,107,77,.25)}
+.hint{font-size:14px;color:var(--soft);margin:0 0 12px}
+fieldset{border:0;padding:0;margin:6px 0 16px}
+legend{margin-bottom:8px;padding:0}
+.ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.plus{display:flex;align-items:center;gap:10px;margin-top:14px;cursor:pointer}
+.plus input{width:20px;height:20px;accent-color:var(--forest)}
+.ch input{position:absolute;opacity:0;pointer-events:none}
+.ch label{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:56px;padding:12px 16px;background:var(--ivory);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;font-weight:400;border-radius:2px;transition:background .3s,box-shadow .3s}
+.ch label b{font-family:var(--serif);font-size:24px;font-weight:500;line-height:1.1}
+.ch label span{font-size:14px;color:var(--soft)}
+.ch input:checked+label{background:var(--forest);color:var(--ivory);box-shadow:none}
+.ch input:checked+label span{color:rgba(245,241,232,.8)}
+.ch input:focus-visible+label{outline:2px solid var(--willow);outline-offset:3px}
+fieldset.err .ch label{box-shadow:inset 0 0 0 1.5px #A2524A}
+.info{font-size:14px;color:var(--soft);margin:-4px 0 10px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:12px}
+@media(max-width:520px){.cols{grid-template-columns:minmax(0,1fr)}}
+.send{margin-top:12px;justify-self:start}
+#msg{margin:8px 0 0}
+#msg.bad{color:#953f37}
+#mailbox{background:var(--ivory);padding:18px;margin-top:4px}
+#mailbox .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.mailaddr{font-weight:500;user-select:all;overflow-wrap:anywhere}
+.privacy{font-size:14px;color:var(--soft);margin-top:12px}
+.done{gap:14px}
+.done h3{font-size:clamp(34px,4vw,52px);font-style:italic}
+.done dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 20px;margin:8px 0 10px;font-size:15px}
+.done dt{color:var(--soft)}.done dd{margin:0}
+#admin{margin-top:clamp(40px,6vw,72px);border-top:1px solid var(--ink);padding-top:28px}
+.cnts{display:flex;flex-wrap:wrap;gap:12px 40px;margin:16px 0 24px}
+.cnts div{display:flex;flex-direction:column}
+.cnts b{font-family:var(--serif);font-weight:500;font-size:44px;line-height:1}
+.cnts span{font-size:14px;color:var(--soft)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+
+/* Über uns */
+#uns{background:var(--cream)}
+.us{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}
+.us h2{font-size:clamp(52px,7vw,100px);font-style:italic}
+.us .lead{margin-top:24px}
+.ph{font-size:14px;color:var(--willow);margin-top:18px}
+.pics{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:end}
+.pic{aspect-ratio:3/4;background:linear-gradient(160deg,#C9CDB8,#A5AD91);display:grid;place-items:center;color:rgba(52,72,58,.7);font-size:14px}
+.pic:first-child{border-radius:999px 999px 0 0;aspect-ratio:3/4.6}
+.pic:last-child{margin-bottom:12%}
+@media(max-width:820px){.us{grid-template-columns:minmax(0,1fr)}}
+
+/* Fusszeile */
+footer{background:var(--forest);color:var(--ivory);position:relative;overflow:hidden;padding:clamp(150px,18vw,240px) max(5vw,16px) 48px;text-align:center}
+.fwil{position:absolute;left:0;top:0;width:100%;height:clamp(150px,18vw,240px);overflow:visible}
+footer h2{font-size:clamp(44px,6vw,84px);font-style:italic}
+footer .names{font-family:var(--serif);font-style:italic;font-size:clamp(30px,3.4vw,44px);margin:22px 0 8px}
+footer .names .amp{color:var(--sage)}
+footer p{margin:0;color:rgba(245,241,232,.78)}
+
+/* Bewegung */
+.anim .rv{opacity:0;transform:translateY(28px);transition:opacity 1.2s ease,transform 1.4s var(--ease)}
+.anim .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.sw,.cue i,.eq i,.playing .eq i,.snd.playing::after{animation:none}.hero{height:auto}.stage{position:relative}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<!-- Fensterflügel: einmal gezeichnet, rechts gespiegelt. Masse in Einheiten eines Flügels (460 × 1470). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="gFr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FCFAF5"/><stop offset=".55" stop-color="#F2ECE1"/><stop offset="1" stop-color="#E2D9C8"/></linearGradient>
+<linearGradient id="gGl" x1="0" y1="0" x2="1" y2=".7"><stop offset="0" stop-color="#fff" stop-opacity=".24"/><stop offset=".3" stop-color="#fff" stop-opacity=".05"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset=".72" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".03"/></linearGradient>
+<linearGradient id="gBr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7C5E2E"/><stop offset=".4" stop-color="#E6CD93"/><stop offset=".65" stop-color="#B99550"/><stop offset="1" stop-color="#76592B"/></linearGradient>
+<linearGradient id="gBv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EBD39C"/><stop offset=".5" stop-color="#B38D4A"/><stop offset="1" stop-color="#7A5C2C"/></linearGradient>
+<clipPath id="cGl"><path d="M30,1406V460A430,430 0 0 1 442,30.4V1406Z"/></clipPath>
+<symbol id="sDoor" viewBox="0 0 460 1470">
+<path d="M30,1406V460A430,430 0 0 1 442,30.4V1406Z" fill="url(#gGl)"/>
+<g clip-path="url(#cGl)">
+<path d="M-40,1180L500,470V600L-40,1310Z" fill="#fff" opacity=".07"/>
+<path d="M-40,760L500,60V110L-40,810Z" fill="#fff" opacity=".06"/>
+<g fill="none" stroke="#2b261c" stroke-opacity=".22" transform="translate(2.5 4)">
+<path d="M236,0V1406M30,696.5H442M30,933H442M30,1169.5H442M236,460A206,206 0 0 1 442,254" stroke-width="9"/>
+<path d="M30,460H442" stroke-width="13"/>
+</g>
+<g fill="none" stroke="#F3EEE5">
+<path d="M236,0V1406M30,696.5H442M30,933H442M30,1169.5H442M236,460A206,206 0 0 1 442,254" stroke-width="8"/>
+<path d="M30,460H442" stroke-width="12"/>
+</g>
+<g fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2">
+<path d="M233,0V1406M30,693.5H442M30,930H442M30,1166.5H442M30,455H442"/>
+</g>
+</g>
+<path fill="url(#gFr)" fill-rule="evenodd" d="M0,1470V460A460,460 0 0 1 460,0V1470ZM30,1406V460A430,430 0 0 1 442,30.4V1406Z"/>
+<path d="M30,1406V460A430,430 0 0 1 442,30.4V1406Z" fill="none" stroke="#6f6049" stroke-opacity=".38" stroke-width="2.2"/>
+<path d="M34,1402V460A426,426 0 0 1 438,34.5" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.4"/>
+<path d="M0,1470V460A460,460 0 0 1 460,0V1470Z" fill="none" stroke="#6f6049" stroke-opacity=".28" stroke-width="2"/>
+<path d="M14,1440H446" stroke="#8a7c62" stroke-opacity=".22" stroke-width="1.5"/>
+<path d="M459,0V1470" stroke="#6f6049" stroke-opacity=".4" stroke-width="2"/>
+<path d="M451,70V1430" stroke="#B08D4E" stroke-opacity=".55" stroke-width="3"/>
+<g fill="url(#gBr)">
+<rect x="1" y="540" width="9" height="80" rx="3"/><rect x="1" y="905" width="9" height="80" rx="3"/><rect x="1" y="1270" width="9" height="80" rx="3"/>
+</g>
+<g transform="translate(3 6)" fill="#1f1a10" opacity=".18"><rect x="443" y="800" width="15" height="112" rx="7.5"/><g class="lever"><path d="M451,838C440,838 418,840 396,848C389,851 388,859 396,859C420,855 440,852 452,852Z"/></g></g>
+<rect x="443" y="800" width="15" height="112" rx="7.5" fill="url(#gBr)"/>
+<g class="lever"><path d="M451,838C440,838 418,840 396,848C389,851 388,859 396,859C420,855 440,852 452,852Z" fill="url(#gBv)"/></g>
+<circle cx="450.5" cy="845" r="7.5" fill="url(#gBr)"/>
+<circle cx="450.5" cy="890" r="3" fill="#5f4721"/>
+</symbol>
+</defs>
+</svg>
+
+<nav id="nav" aria-label="Abschnitte">
+<div class="in">
+<a class="brand" href="#start">Camille &amp; Oliver</a>
+<div class="links" id="links">
+<a href="#tag">Der Tag</a>
+<a class="opt" href="#location">Location</a>
+<a class="opt" href="#ablauf">Ablauf</a>
+<a href="#anreise">Anreise</a>
+<a href="#hotels">Hotels</a>
+<a href="#dresscode">Dresscode</a>
+<a href="#anmeldung">Anmeldung</a>
+</div>
+<button class="snd" type="button" id="play2" aria-pressed="false" hidden><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Atmosphäre</span></button>
+</div>
+</nav>
+
+<header id="start" class="hero">
+<div class="stage" id="stage">
+<div class="scene" id="scene">
+<div class="wall" id="wall"></div>
+<div class="top" id="top"><h1 class="inscr" id="inscr">Camille <span class="amp">&amp;</span> Oliver</h1><p class="hdate">27.05.2028</p></div>
+<div class="win" id="win">
+<div class="surround"><span class="key"></span></div>
+<div class="jamb"></div>
+<div class="reveal" id="reveal"><div class="plane" id="plane"><img src="fotos/fenster-gross.jpg" alt="Trauerweiden hängen über den Mincio im Garten von La Finestra sul Fiume" width="1500" height="2000" fetchpriority="high"></div></div>
+<div class="blind"></div>
+<div class="doors" id="doors">
+<div class="door l" id="dl"><svg viewBox="0 0 460 1470" aria-hidden="true"><use href="#sDoor"/></svg><i class="edge"></i></div>
+<div class="door r" id="dr"><svg viewBox="0 0 460 1470" aria-hidden="true"><use href="#sDoor"/></svg><i class="edge"></i></div>
+</div>
+<div class="sill"></div>
+</div>
+</div>
+<div class="fore" id="fore" aria-hidden="true"><svg class="fw l" id="fwl" viewBox="0 0 300 700"></svg><svg class="fw r" id="fwr" viewBox="0 0 300 700"></svg></div>
+<div class="mist" id="mist"></div>
+<div class="hud" id="hud">
+<button class="snd" type="button" id="play" aria-pressed="false" hidden><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Klang des Gartens</span></button>
+</div>
+</div>
+<audio id="gruss" src="gruss.mp3" preload="auto"></audio>
+</header>
+
+<section id="einladung" class="band">
+<div class="inv">
+<p class="kick rv">Einladung</p>
+<h2 class="rv">Under the Weeping Willows</h2>
+<p class="lead rv">Am 27. Mai 2028 sagen wir Ja, im Garten von La Finestra sul Fiume, unter den Weiden am Mincio. Wir würden uns sehr freuen, diesen Tag mit euch zu feiern.</p>
+<p class="sig rv">Camille &amp; Oliver</p>
+<p class="count rv" id="countdown">Noch <b id="days"></b> <span id="daysLabel">Tage</span></p>
+</div>
+<div class="win mini rv"><div class="surround"><span class="key"></span></div><div class="jamb"></div><div class="reveal"><img id="invimg" src="fotos/weide-ufer.jpg" alt="Eine Trauerweide hängt über den Mincio, daneben eine Wiese am Ufer" width="768" height="1024" loading="lazy"></div><div class="blind"></div><div class="doors"><div class="door l"><svg viewBox="0 0 460 1470" aria-hidden="true"><use href="#sDoor"/></svg><i class="edge"></i></div><div class="door r"><svg viewBox="0 0 460 1470" aria-hidden="true"><use href="#sDoor"/></svg><i class="edge"></i></div></div><div class="sill"></div></div>
+</section>
+
+<section id="tag" class="band">
+<div class="wrap">
+<p class="kick rv">Der Tag</p>
+<h2 class="rv">Ein Wochenende am Fluss</h2>
+<div class="two">
+<article class="day rv">
+<p class="num">26</p>
+<p class="wd">Freitag, 26. Mai 2028</p>
+<span class="opt">Zum Einstimmen</span>
+<h3>Welcome Dinner «Pizza &amp; Lambrusco»</h3>
+<p>Gran Cafè San Marco in Borghetto, Via Raffaello Sanzio 10, 37067 Valeggio sul Mincio VR. Für alle, die bereits vor Ort sind und Lust haben, gemeinsam mit uns ins Hochzeitswochenende zu starten.</p>
+<div class="links2"><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Gran%20Caf%C3%A8%20San%20Marco%2C%20Via%20Raffaello%20Sanzio%2010%2C%2037067%20Valeggio%20sul%20Mincio" target="_blank" rel="noopener">Karte</a></div>
+</article>
+<article class="day rv">
+<p class="num">27</p>
+<p class="wd">Samstag, 27. Mai 2028</p>
+<span class="opt">Der grosse Tag</span>
+<h3>Hochzeit</h3>
+<p>Trauung, Aperitivo, Abendessen und Fest bei La Finestra sul Fiume, Valeggio sul Mincio, Italien.</p>
+<div class="links2"><a class="link nx" href="#ablauf">Zum Ablauf</a></div>
+</article>
+</div>
+</div>
+</section>
+
+<section id="location" class="band">
+<div class="wrap">
+<div class="lgrid">
+<div class="win mini rv"><div class="surround"><span class="key"></span></div><div class="jamb"></div><div class="reveal"><img id="lpimg" src="fotos/weide-fluss.jpg" alt="Weide über dem Mincio im Garten der Location" width="810" height="1440" loading="lazy"></div><div class="blind"></div><div class="doors"><div class="door l"><svg viewBox="0 0 460 1470" aria-hidden="true"><use href="#sDoor"/></svg><i class="edge"></i></div><div class="door r"><svg viewBox="0 0 460 1470" aria-hidden="true"><use href="#sDoor"/></svg><i class="edge"></i></div></div><div class="sill"></div></div>
+<div>
+<p class="kick rv">Location</p>
+<h2 class="rv">La Finestra sul Fiume</h2>
+<p class="lead rv" style="margin-top:24px">Wir feiern draussen, mitten im Grünen, direkt am Fluss – und freuen uns, diesen Ort mit euch zu teilen.</p>
+<p class="addr rv">Vicolo Sega 2<br>37067 Valeggio sul Mincio VR, Italien</p>
+<div class="links2 rv"><a class="link" href="https://www.google.com/maps/place/La+Finestra+sul+Fiume/@45.357724,10.727433,722m/data=!3m2!1e3!5s0x4781c31f68e0ed87:0x3e21a0ff36c33b88!4m18!1m8!3m7!1s0x4781c31f6934ea1d:0x2c22f71758c86afc!2sVicolo+Sega,+2,+37067+Valeggio+sul+Mincio+VR,+Italy!3b1!8m2!3d45.357724!4d10.727433!16s%2Fg%2F11qn851jxn!3m8!1s0x4781c31f664d2e8f:0x931644199aeb8aee!5m2!4m1!1i2!8m2!3d45.3573959!4d10.7271141!16s%2Fg%2F1tdzkf42" target="_blank" rel="noopener">In Google Maps öffnen</a><a class="link" href="https://www.lafinestrasulfiume.it/" target="_blank" rel="noopener">Website der Location</a></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="ablauf" class="band">
+<div class="wrap">
+<p class="kick rv">Ablauf</p>
+<h2 class="rv">Samstag, 27. Mai</h2>
+<div class="tl">
+<svg class="branch" id="branch" aria-hidden="true"></svg>
+<ol id="steps"></ol>
+</div>
+</div>
+</section>
+
+<section id="anreise" class="band" style="background:var(--ivory)">
+<div class="wrap">
+<div class="sub" style="margin-top:0">
+<p class="kick rv">Anreise</p>
+<h2 class="rv">Auto, Zug oder Flugzeug</h2>
+<p class="lead rv" style="margin-top:24px">Ganz egal, wie ihr anreist: Von der Schweiz aus seid ihr in ein paar Stunden bei uns am Mincio.</p>
+<div class="travel" style="margin-top:clamp(28px,4vw,48px)">
+<div class="rv"><h3>Auto</h3><p>Ab Zürich ca. 4½ Std., ab Basel ca. 5½ Std. Über den Gotthard bis zum Gardasee, dann ca. 15 Minuten bis zur Location.</p></div>
+<div class="rv"><h3>Zug</h3><p>Ab Zürich oder Basel via Mailand bis Peschiera del Garda, ca. 4½ bis 5½ Std. Von dort ca. 15 Minuten mit dem Taxi.</p></div>
+<div class="rv"><h3>Flugzeug</h3><p>Flughafen Verona (VRN), ca. 20 Minuten bis zur Location. Alternativ Bergamo, Mailand oder Venedig.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="shuttle" class="band" style="background:var(--cream)">
+<div class="wrap">
+<p class="kick rv">Shuttle</p>
+<h2 class="rv">Wie kommt ihr zur Location</h2>
+<p class="lead rv" style="margin-top:24px">Am Hochzeitstag holt euch ein Shuttle ab und bringt euch zur Location und wieder zurück.</p>
+<div class="travel two">
+<div class="rv"><h3>Valeggio sul Mincio</h3><p>Ca. 7 Minuten bis zur Location.<br>Abholort und Zeit folgen.</p></div>
+<div class="rv"><h3>Borghetto</h3><p>Ca. 4 Minuten bis zur Location.<br>Abholort und Zeit folgen.</p></div>
+</div>
+</div>
+</section>
+
+<section id="hotels" class="band" style="background:var(--ivory)">
+<div class="wrap">
+<p class="kick rv">Übernachten</p>
+<h2 class="rv">Hotels in der Nähe</h2>
+<figure class="hmap rv" id="hmap">
+<svg viewBox="0 130 800 340" role="img" aria-label="Schematische Karte: Hotels in Borghetto und Valeggio sul Mincio, Hochzeitslocation und Shuttle-Abholorte">
+<rect y="130" width="800" height="340" rx="6" fill="#EAE3D5"/>
+<path d="M232,0 C262,70 214,120 236,190 C256,250 214,300 244,350 C262,400 236,440 250,470" fill="none" stroke="#879D9A" stroke-width="22" stroke-linecap="round" opacity=".55"/>
+<path d="M250,302 C360,282 520,330 640,300" fill="none" stroke="#A99B87" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+<ellipse cx="250" cy="305" rx="150" ry="108" fill="#A5AD91" opacity=".22"/>
+<ellipse cx="640" cy="312" rx="140" ry="112" fill="#A5AD91" opacity=".22"/>
+<text x="250" y="436" text-anchor="middle" class="mt">Borghetto</text>
+<text x="660" y="446" text-anchor="middle" class="mt">Valeggio sul Mincio</text>
+<text class="ml" text-anchor="middle" transform="translate(262 120) rotate(90)">Mincio</text>
+<g id="mk"></g>
+</svg>
+<div class="hleg"><span><i class="lg loc"></i>Hochzeitslocation</span><span><i class="lg shu"></i>Shuttle-Abholort (provisorisch)</span><span><i class="lg ho"></i>Hotel</span></div>
+</figure>
+<div class="hcols" id="hotelList"></div>
+<p class="small" style="margin-top:18px">Bucht am besten früh. Preise und Verfügbarkeit bitte beim Buchen prüfen.</p>
+</div>
+</section>
+
+<section id="dresscode" class="band">
+<div class="wrap">
+<div class="dgrid">
+<div>
+<p class="kick rv">Dresscode</p>
+<!-- DRESSCODE-BEZEICHNUNG hier anpassen -->
+<h2 class="rv">Garden Party Chic</h2>
+<p class="lead rv" style="margin-top:24px">Macht euch schön und kommt chic.<br>Eine Farbvorgabe gibt es nicht.</p>
+</div>
+</div>
+<div class="notes">
+<div class="rv"><h3>Farben</h3><p>Alle Farben sind willkommen. Weiss gehört der Braut.</p></div>
+<div class="rv"><h3>Wetter</h3><p>Wir hoffen auf einen warmen, sonnigen Sommertag. Am Abend kann es etwas kühler werden.</p></div>
+<div class="rv"><h3>Schuhe</h3><p>Für die Ladies: Hohe Schuhe sind willkommen! Weil wir auf einer Wiese feiern, könnten breitere Absätze etwas angenehmer sein.</p></div>
+</div>
+</div>
+</section>
+
+<section id="anmeldung" class="band">
+<div class="wrap">
+<div class="rs">
+<div>
+<p class="kick rv">Anmeldung</p>
+<h2 class="rv">Seid ihr dabei?</h2>
+<p class="lead rv">Wir freuen uns auf euch!</p>
+<div class="rsw"><div class="win mini rv"><div class="surround"><span class="key"></span></div><div class="jamb"></div><div class="reveal"><img src="fotos/g04.jpg" alt="Lichterketten zwischen den Bäumen im Garten" width="768" height="1024" loading="lazy"></div><div class="blind"></div><div class="doors"><div class="door l"><svg viewBox="0 0 460 1470" aria-hidden="true"><use href="#sDoor"/></svg><i class="edge"></i></div><div class="door r"><svg viewBox="0 0 460 1470" aria-hidden="true"><use href="#sDoor"/></svg><i class="edge"></i></div></div><div class="sill"></div></div></div>
+</div>
+
+<div>
+<form id="rsvp" novalidate>
+<label for="name">Vor- und Nachname</label>
+<input type="text" id="name" name="name" autocomplete="name" required>
+
+<div id="bwrap" style="margin-top:14px">
+<label for="bnamen">Begleitung (Vor- und Nachname)</label>
+<input type="text" id="bnamen" name="bnamen" autocomplete="off">
+<input type="hidden" id="begleit" name="begleit" value="0">
+</div>
+
+<fieldset id="fs-kommt" style="margin-top:14px">
+<legend>Kommt ihr zu unserer Hochzeit am Samstag, 27. Mai?</legend>
+<div class="ch">
+<input type="radio" id="kommt-ja" name="kommt" value="ja"><label for="kommt-ja"><b>Ja</b><span>Wir sind dabei</span></label>
+<input type="radio" id="kommt-nein" name="kommt" value="nein"><label for="kommt-nein"><b>Nein</b><span>Leider nicht</span></label>
+</div>
+</fieldset>
+
+<div id="more" hidden>
+
+<fieldset id="fs-wd" style="margin-top:20px">
+<legend>Welcome Dinner am Freitag, 26. Mai</legend>
+<p class="info">Pizza &amp; Lambrusco im Gran Cafè San Marco</p>
+<div class="ch">
+<input type="radio" id="wd-ja" name="wd" value="ja"><label for="wd-ja"><b>Ja</b><span>Wir kommen auch</span></label>
+<input type="radio" id="wd-nein" name="wd" value="nein"><label for="wd-nein"><b>Nein</b><span>Erst am Samstag</span></label>
+</div>
+<div id="wd-names" hidden style="margin-top:14px">
+<label for="wdname">Vor- und Nachname (Welcome Dinner)</label>
+<input type="text" id="wdname" name="wdname" autocomplete="off">
+<label for="wdbnamen" style="margin-top:12px">Begleitung (Vor- und Nachname)</label>
+<input type="text" id="wdbnamen" name="wdbnamen" autocomplete="off">
+</div>
+</fieldset>
+
+<fieldset id="fs-essen">
+<legend id="lg-essen">Essen</legend>
+<div class="ch">
+<input type="radio" id="essen-alles" name="essen" value="alles"><label for="essen-alles"><b>Alles</b><span>Fleisch und Fisch</span></label>
+<input type="radio" id="essen-vegi" name="essen" value="vegetarisch"><label for="essen-vegi"><b>Vegetarisch</b></label>
+<input type="radio" id="essen-vegan" name="essen" value="vegan"><label for="essen-vegan"><b>Vegan</b></label>
+</div>
+</fieldset>
+
+<label for="allergien">Allergien oder Unverträglichkeiten</label>
+<input type="text" id="allergien" name="allergien">
+
+<div id="begl-food" hidden>
+<fieldset id="fs-essenb" style="margin-top:20px">
+<legend id="lg-essenb">Essen Begleitung</legend>
+<div class="ch">
+<input type="radio" id="essenb-alles" name="essenb" value="alles"><label for="essenb-alles"><b>Alles</b><span>Fleisch und Fisch</span></label>
+<input type="radio" id="essenb-vegi" name="essenb" value="vegetarisch"><label for="essenb-vegi"><b>Vegetarisch</b></label>
+<input type="radio" id="essenb-vegan" name="essenb" value="vegan"><label for="essenb-vegan"><b>Vegan</b></label>
+</div>
+</fieldset>
+<label for="allergienb">Allergien oder Unverträglichkeiten der Begleitung</label>
+<input type="text" id="allergienb" name="allergienb">
+</div>
+<label for="musik" style="margin-top:12px">Musikwunsch</label>
+<p class="hint" style="margin:0 0 8px">Zu welchem Song würdet ihr gerne mit uns tanzen?</p>
+<input type="text" id="musik" name="musik" placeholder="Interpret und Titel">
+<a class="link" id="spot" href="https://open.spotify.com/search" target="_blank" rel="noopener" style="font-size:14px;min-height:36px;margin-top:4px">Song auf Spotify suchen</a>
+</div>
+
+<label for="notes" style="margin-top:12px">Möchtet ihr uns noch etwas sagen?</label>
+<textarea id="notes" name="notes" rows="3"></textarea>
+
+<button class="btn send" type="submit" id="send">Antwort senden</button>
+<p id="msg" role="status" aria-live="polite"></p>
+<div id="mailbox" hidden>
+<p style="margin:0">Schickt uns eure Antwort bitte per E-Mail an <span class="mailaddr" id="mailaddr"></span>. Der Text ist schon vorbereitet.</p>
+<div class="acts"><a class="btn" id="mailto" href="#">E-Mail öffnen</a><button class="btn ghost" type="button" id="copy">Text kopieren</button></div>
+</div>
+<p class="privacy">Eure Angaben sehen nur Camille &amp; Oliver.</p>
+</form>
+
+<div class="done" id="done" hidden tabindex="-1">
+<h3 id="doneTitle">Danke!</h3>
+<p id="doneText" style="margin:0"></p>
+<dl id="doneList"></dl>
+<button class="btn ghost" type="button" id="edit" style="justify-self:start">Angaben ändern</button>
+</div>
+</div>
+</div>
+
+<div id="admin" hidden>
+<p class="kick" style="margin:0 0 10px">Nur für euch sichtbar</p>
+<h3>Eingegangene Antworten <span id="total"></span></h3>
+<div class="cnts" id="counts"></div>
+<table class="stack"><thead><tr><th>Name</th><th>Kommt</th><th>Personen</th><th>Welcome Dinner</th><th>Essen</th><th>Allergien</th><th>Musik</th><th>Bemerkungen</th><th>Eingang</th></tr></thead><tbody id="list"></tbody></table>
+<button class="btn ghost" type="button" id="export" style="margin-top:18px">Als Tabelle kopieren</button>
+<span class="small" id="exmsg" style="margin-left:10px"></span>
+</div>
+</div>
+</section>
+
+<footer>
+<svg class="fwil" id="fwil" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+<h2>Wir freuen uns auf euch</h2>
+<p class="names">Camille <span class="amp">&amp;</span> Oliver</p>
+<p>27.05.2028 · La Finestra sul Fiume · Valeggio sul Mincio</p>
+</footer>
+
+<script>
+{
+/* E-Mail-Adresse für Antworten per Mail */
+const MAIL = "oliver.mentel@gmail.com";
+
+/* Hotels: Name, Art, Ort, Beschreibung, Buchungslink */
+const HOTELS = [
+  {g:"b", x0:350, y0:350, s:"Corte Regia", n:"Corte Regia Relais & Spa", t:"Relais mit Spa", x:"Garten, Pool und Parkplätze.", url:"https://www.booking.com/hotel/it/corte-regia-relais-amp-spa.de.html"},
+  {g:"b", x0:150, y0:250, s:"Le Finestre", n:"Le Finestre su Borghetto", t:"Gästehaus", x:"In der Strasse des Gran Cafè San Marco.", url:"https://www.booking.com/hotel/it/le-finestre-su-borghetto.de.html"},
+  {g:"b", x0:150, y0:350, s:"Regia Rosetta", n:"Regia Rosetta – Royal Rooms", t:"B&B", x:"Mitten im Dorf, mit Sauna.", url:"https://www.booking.com/hotel/it/regia-rosetta-royal-rooms.de.html"},
+  {g:"b", x0:350, y0:250, s:"Villa Borghetto", n:"Relais Villa Borghetto", t:"Relais, nur für Erwachsene", x:"Pool und Garten."},
+  {g:"v", x0:570, y0:350, s:"Eden", n:"Hotel Eden", t:"Hotel", x:"Im Zentrum, nahe Castello Scaligero.", url:"https://www.booking.com/hotel/it/eden-valeggio-sul-mincio.de.html"},
+  {g:"v", x0:720, y0:240, s:"Faccioli", n:"Hotel Faccioli", t:"Hotel", x:"Via Tiepolo, am Rand des Zentrums."},
+  {g:"v", x0:710, y0:370, s:"Corte del Paggio", n:"Hotel Corte del Paggio", t:"Hotel", x:"Località Brugherio, etwas ausserhalb."},
+  {g:"v", x0:600, y0:250, s:"La Bastia", n:"Hotel La Bastia", t:"Hotel mit Restaurant", x:"In der Altstadt."}
+];
+const GROUPS = {b:"Borghetto", v:"Valeggio sul Mincio"};
+
+/* Ablauf am Samstag: Zeiten eintragen, sobald sie feststehen (leer = «Zeit folgt») */
+const STEPS = [
+  {t:"15:00", h:"Ankunft", p:"Schön, dass ihr da seid."},
+  {t:"16:00", h:"Trauung", p:"Wir sagen Ja."},
+  {t:"17:00", h:"Aperitivo", p:"«Gömmer dri.»"},
+  {t:"19:00", h:"Abendessen", p:"Gemeinsam essen und anstossen."},
+  {t:"21:00 –\n02:00", h:"Let's Party!", p:"Wir feiern weiter."}
+];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+/* Inhalte aus Listen */
+$("hotelList").innerHTML = Object.keys(GROUPS).map(g => `<div class="hgrp"><h3 class="rv">${GROUPS[g]}</h3><div class="hlist">` + HOTELS.map((h, i) => {
+  if (h.g !== g) return "";
+  const url = h.url || "https://www.booking.com/searchresults.de.html?ss=" + encodeURIComponent(h.n + ", Valeggio sul Mincio");
+  return `<a class="hrow rv" href="${esc(url)}" target="_blank" rel="noopener"><span class="num">${i + 1}</span><div><h3>${esc(h.n)}</h3></div><div class="meta"><b>${esc(h.t)}</b>${esc(h.x)}</div><span class="go">Buchen</span></a>`;
+}).join("") + `</div></div>`).join("");
+{
+  /* Karte: Positionen schematisch */
+  const lab = (x, y, t, a = "middle") => `<text class="lb" x="${x}" y="${y}" text-anchor="${a}" paint-order="stroke" stroke="#EAE3D5" stroke-width="4">${t}</text>`;
+  const SH = [{x:250, y:300, t:"Shuttle Borghetto"}, {x:640, y:300, t:"Shuttle Valeggio"}];
+  const LOC = "https://www.google.com/maps/place/La+Finestra+sul+Fiume/@45.357724,10.727433,722m";
+  let m = "";
+  m += HOTELS.map((h, i) => {
+    const url = h.url || "https://www.booking.com/searchresults.de.html?ss=" + encodeURIComponent(h.n + ", Valeggio sul Mincio");
+    return `<a class="pin" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(h.n)} öffnen"><g transform="translate(${h.x0} ${h.y0})"><circle r="13" fill="#596B4D" stroke="#F5F1E8" stroke-width="2.5"/><text class="n" y="4.5">${i + 1}</text></g>${lab(h.x0, h.y0 + 31, esc(h.s))}</a>`;
+  }).join("");
+  m += SH.map(p => `<g transform="translate(${p.x} ${p.y})"><rect x="-13" y="-13" width="26" height="26" rx="5" fill="#A99B87" stroke="#F5F1E8" stroke-width="2.5"/><text class="n" y="4.5">S</text></g>` + lab(p.x, p.y + 34, p.t)).join("");
+  m += `<a class="pin" href="${LOC}" target="_blank" rel="noopener" aria-label="La Finestra sul Fiume öffnen"><g transform="translate(296 208)"><path d="M0,0 C-22,-24 -22,-46 0,-46 C22,-46 22,-24 0,0Z" fill="#34483A" stroke="#F5F1E8" stroke-width="2.5" transform="translate(0 20) scale(1.15)"/><circle cy="-8" r="5" fill="#F5F1E8"/></g>` + lab(322, 218, "La Finestra sul Fiume", "start") + `</a>`;
+  $("mk").innerHTML = m;
+}
+$("steps").innerHTML = STEPS.map(s => `<li class="rv"><span class="t">${esc(s.t || "Zeit folgt")}</span><span class="dot"></span><div><h3>${esc(s.h)}</h3><p>${esc(s.p)}</p></div></li>`).join("");
+
+/* Countdown */
+{
+  const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const days = Math.round((new Date(2028, 4, 27) - today) / 864e5);
+  if (days > 1) $("days").textContent = days;
+  else if (days === 1) { $("days").textContent = "1"; $("daysLabel").textContent = "Tag"; }
+  else if (days === 0) $("countdown").textContent = "Heute ist es so weit.";
+  else $("countdown").hidden = true;
+}
+
+/* Weiden: hängende Zweige mit Blättern, fest verteilt (gleiche Form bei jedem Besuch) */
+const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const GREENS = ["#596B4D","#6B7D55","#7E8F62","#4E6045","#8C9B6C","#65774F"];
+const strands = (r, list, o = {}) => list.map(([x0, y0, len, dx]) => {
+  const P1 = [x0 + dx * .15, y0 + len * .55], P2 = [x0 + dx, y0 + len];
+  const at = t => [(1-t)**2 * x0 + 2*(1-t)*t*P1[0] + t*t*P2[0], (1-t)**2 * y0 + 2*(1-t)*t*P1[1] + t*t*P2[1]];
+  const tan = t => Math.atan2(2*(1-t)*(P1[1]-y0) + 2*t*(P2[1]-P1[1]), 2*(1-t)*(P1[0]-x0) + 2*t*(P2[0]-P1[0]));
+  const leaves = [], n = Math.round(len / (o.gap || 7));
+  for (let i = 3; i <= n; i++) {
+    if (r() < .18) continue;
+    const t = i / n, [x, y] = at(t), a = tan(t), side = i % 2 ? 1 : -1;
+    const ang = a + side * (.35 + r() * .35), sz = (o.size || 1) * (.75 + r() * .5) * (1 - t * .25);
+    const ry = 8.5 * sz, rx = 2.1 * sz;
+    leaves.push({x: x + Math.cos(ang) * ry * .85, y: y + Math.sin(ang) * ry * .85, a: ang * 180 / Math.PI - 90, rx, ry, c: GREENS[Math.floor(r() * GREENS.length)], op: .72 + r() * .28});
+  }
+  return {x0, y0, d: `M${x0},${y0}Q${P1[0].toFixed(1)},${P1[1].toFixed(1)} ${P2[0].toFixed(1)},${P2[1].toFixed(1)}`, leaves};
+});
+const toSVG = (r, ss, o = {}) => ss.map(s => `<g class="sw" style="transform-origin:${s.x0}px ${s.y0}px;animation-duration:${(7 + r() * 5).toFixed(1)}s;animation-delay:-${(r() * 8).toFixed(1)}s"><path d="${s.d}" fill="none" stroke="${o.stem || "#4f5f43"}" stroke-width="${o.sw || 1}" opacity=".8"/>${s.leaves.map(l => `<ellipse cx="${l.x.toFixed(1)}" cy="${l.y.toFixed(1)}" rx="${l.rx.toFixed(1)}" ry="${l.ry.toFixed(1)}" fill="${o.fill || l.c}" opacity="${(o.op || l.op).toFixed(2)}" transform="rotate(${l.a.toFixed(0)} ${l.x.toFixed(1)} ${l.y.toFixed(1)})"/>`).join("")}</g>`).join("");
+const cluster = (r, n, w, h, side) => Array.from({length: n}, (_, i) => {
+  const x = side === "l" ? 6 + (i / n) * w * .7 + r() * 30 : w - 6 - (i / n) * w * .7 - r() * 30;
+  return [Math.round(x), -10, Math.round(h * (.35 + r() * .62) * (1 - i / n * .45)), Math.round((r() - .5) * 40 + (side === "l" ? 14 : -14))];
+});
+{
+  const r = rng(27052028);
+  $("fwl").innerHTML = toSVG(r, strands(r, cluster(r, 14, 300, 700, "l"), {size: 1.15}));
+  $("fwr").innerHTML = toSVG(r, strands(r, cluster(r, 12, 300, 700, "r"), {size: 1.15}));
+  const fs = Array.from({length: 34}, (_, i) => [Math.round(i * 36 + r() * 20), -10, Math.round(70 + r() * 170), Math.round((r() - .5) * 30)]);
+  $("fwil").innerHTML = toSVG(r, strands(r, fs, {size: 1}), {stem: "#A5AD91", fill: "#A5AD91", op: .55});
+}
+
+/* Wand: feiner Kalkstein und Schatten der Weiden, einmal in ein Bild gerechnet */
+{
+  try {
+    const c = document.createElement("canvas"); c.width = c.height = 128;
+    const x = c.getContext("2d"), d = x.createImageData(128, 128), r = rng(7);
+    for (let i = 0; i < d.data.length; i += 4) { const v = 120 + r() * 60; d.data[i] = v; d.data[i+1] = v * .95; d.data[i+2] = v * .85; d.data[i+3] = r() * 16; }
+    x.putImageData(d, 0, 0);
+    $("wall").style.setProperty("--noise", `url(${c.toDataURL()})`);
+    const s = document.createElement("canvas"); s.width = 120; s.height = 160;
+    const y = s.getContext("2d"), r2 = rng(11);
+    y.fillStyle = "rgba(92,76,48,.06)";
+    strands(r2, Array.from({length: 11}, (_, i) => [Math.round(26 + i * 8 + r2() * 8), -4, Math.round(60 + r2() * 105), Math.round(16 + r2() * 20)]), {size: .34, gap: 3})
+      .forEach(st => st.leaves.forEach(l => { y.save(); y.translate(l.x, l.y); y.rotate(l.a * Math.PI / 180); y.beginPath(); y.ellipse(0, 0, l.rx * 1.6, l.ry * 1.4, 0, 0, 6.3); y.fill(); y.restore(); }));
+    $("wall").style.setProperty("--dap", `url(${s.toDataURL()})`);
+  } catch {}
+}
+
+/* Ablauf: ein Weidenzweig als Linie */
+const branch = $("branch");
+const drawBranch = () => {
+  const h = Math.round(branch.getBoundingClientRect().height);
+  if (!h) return;
+  const r = rng(5), pts = [];
+  for (let y = 0; y <= h; y += 20) pts.push([30 + Math.sin(y / 120) * 5, y]);
+  const d = "M" + pts.map(p => p[0].toFixed(1) + "," + p[1]).join("L");
+  let leaves = "";
+  for (let y = 24; y < h - 10; y += 15 + r() * 14) {
+    const x = 30 + Math.sin(y / 120) * 5, side = r() < .5 ? -1 : 1, a = side * (25 + r() * 30), ry = 6 + r() * 4;
+    const ang = (90 + a) * Math.PI / 180;
+    const cx = x + Math.cos(ang) * ry * .9 * side * -1, cy = y + Math.sin(ang) * ry * .9;
+    leaves += `<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${(1.8 + r()).toFixed(1)}" ry="${ry.toFixed(1)}" fill="${GREENS[Math.floor(r() * 4)]}" opacity=".75" transform="rotate(${(-a).toFixed(0)} ${cx.toFixed(1)} ${cy.toFixed(1)})"/>`;
+  }
+  branch.setAttribute("viewBox", `0 0 60 ${h}`);
+  branch.innerHTML = `<path d="${d}" fill="none" stroke="#596B4D" stroke-width="1" opacity=".6"/>${leaves}`;
+};
+const branchRO = new ResizeObserver(drawBranch);
+branchRO.observe(branch);
+
+/* Das Fenster: Flügel öffnen sich mit dem Scrollen, dann geht die Kamera durch das Fenster */
+const hero = $("start"), stage = $("stage"), scene = $("scene"), win = $("win"), plane = $("plane"), fore = $("fore");
+const dl = $("dl"), dr = $("dr"), fades = [$("top"), $("hud")];
+let S = 1;
+const layout = () => {
+  scene.style.transform = ""; plane.style.transform = ""; fore.style.transform = "";
+  const st = stage.getBoundingClientRect(), r = $("reveal").getBoundingClientRect();
+  const vw = st.width, vh = st.height, W = r.width, H = r.height;
+  const ax = W / 2, ay = H * .62, ox = r.left - st.left + ax, oy = r.top - st.top + ay;
+  S = Math.max(2 * Math.max(ox, vw - ox) / (W * .9), oy / ((ay - W / 2) * .94), (vh - oy) / ((H - ay) * .9)) * 1.04;
+  /* Das Foto liegt «weiter weg» (wächst langsamer) und muss bei jedem Zoomschritt die sichtbare Öffnung füllen */
+  const need = (a, c) => { let m = a; for (let i = 0; i <= 60; i++) { const s = 1 + (S - 1) * i / 60; m = Math.max(m, Math.min(a * s, c) / s ** .45); } return m * 1.04; };
+  const Lx = need(ax, ox), Rx = need(W - ax, vw - ox), Ty = need(ay, oy), By = need(H - ay, vh - oy);
+  Object.assign(plane.style, {left: (ax - Lx) + "px", top: (ay - Ty) + "px", width: (Lx + Rx) + "px", height: (Ty + By) + "px", transformOrigin: `${Lx}px ${Ty}px`});
+  scene.style.transformOrigin = fore.style.transformOrigin = `${ox}px ${oy}px`;
+};
+const ease = t => .5 - Math.cos(Math.PI * t) / 2;
+/* Wie echte Flügel: kurzes Lösen aus dem Schloss, dann schwingen sie auf, laufen aus und pendeln leicht nach */
+const doorAngle = u => {
+  if (u <= 0) return 0;
+  const latch = 1.6 * Math.sin(Math.PI * clamp(u / .08));
+  const swing = u < .08 ? 0 : 1 - (1 - (u - .08) / .92) ** 2.4;
+  const settle = 1 + .035 * Math.sin(Math.PI * clamp((u - .7) / .3)) * (1 - clamp((u - .7) / .3));
+  return latch + 106 * swing * settle;
+};
+const setDoors = (a, b = a) => {
+  dl.style.transform = `rotateY(${-a}deg)`; dr.style.transform = `rotateY(${b}deg)`;
+  dl.style.setProperty("--o", Math.sin(a * Math.PI / 180).toFixed(3)); dr.style.setProperty("--o", Math.sin(b * Math.PI / 180).toFixed(3));
+};
+const heroP = () => clamp(-hero.getBoundingClientRect().top / Math.max(1, hero.offsetHeight - innerHeight));
+const heroMove = () => {
+  if (calm) return;
+  const p = heroP();
+  /* Erst drücken sich die Griffe nach unten, dann öffnen sich die Flügel; danach federn die Griffe zurück */
+  const h = 72 * (ease(clamp(p / .07)) - ease(clamp((p - .2) / .1)));
+  dl.style.setProperty("--h", h.toFixed(1)); dr.style.setProperty("--h", h.toFixed(1));
+  setDoors(doorAngle(clamp((p - .08) / .47)), doorAngle(clamp((p - .1) / .47)));
+  $("mist").style.opacity = clamp((p - .78) / .22).toFixed(3);
+  const t = ease(clamp((p - .28) / .72)), s = 1 / (1 - t * (1 - 1 / S));
+  scene.style.transform = `scale(${s.toFixed(4)})`;
+  plane.style.transform = `scale(${(s ** -.55).toFixed(4)})`;
+  fore.style.transform = `scale(${(s ** 1.35).toFixed(4)})`;
+  const f = (1 - clamp(p / .18)).toFixed(3);
+  fades.forEach(e => { e.style.opacity = f; });
+};
+if (calm) setDoors(100);
+
+/* Navigation */
+const nav = $("nav");
+const navLinks = [...document.querySelectorAll("#links a")];
+const MAP = {einladung: "tag", tag: "tag", location: "location", ablauf: "ablauf", anreise: "anreise", shuttle: "anreise", hotels: "hotels", dresscode: "dresscode", anmeldung: "anmeldung"};
+const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + MAP[e.target.id])); }), {rootMargin: "-45% 0px -50% 0px"});
+Object.keys(MAP).forEach(id => spy.observe($(id)));
+
+/* Scroll-Effekte */
+const pars = [$("invimg"), $("lpimg")];
+let ticking = false;
+const onScroll = () => {
+  ticking = false;
+  const end = hero.offsetTop + hero.offsetHeight - innerHeight;
+  nav.classList.toggle("show", calm ? scrollY > 40 : scrollY > end - innerHeight * .15);
+  heroMove();
+  if (calm) return;
+  pars.forEach(img => {
+    const r = img.parentElement.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < innerHeight) img.style.transform = `translateY(${((r.top + r.height / 2 - innerHeight / 2) * -0.07).toFixed(1)}px)`;
+  });
+};
+addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, {passive: true});
+const relayout = () => { layout(); onScroll(); };
+addEventListener("resize", relayout);
+const stageRO = new ResizeObserver(() => { layout(); onScroll(); });
+stageRO.observe(win);
+document.fonts?.ready.then(relayout);
+relayout();
+
+if (!calm && "IntersectionObserver" in window) {
+  document.documentElement.classList.add("anim");
+  const reveal = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); reveal.unobserve(e.target); } }), {rootMargin: "0px 0px -8% 0px", threshold: .05});
+  document.querySelectorAll(".rv").forEach(el => {
+    const sib = [...el.parentElement.children].filter(c => c.classList.contains("rv"));
+    el.style.transitionDelay = (sib.indexOf(el) % 6) * 90 + "ms";
+    reveal.observe(el);
+  });
+}
+
+/* Klang des Gartens: 10 Sekunden, sanft ein- und ausgeblendet (in der Datei). Startet nur auf Knopfdruck. */
+const au = $("gruss"), pbs = [$("play"), $("play2")];
+const showState = on => pbs.forEach(b => { b.classList.toggle("playing", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+au.addEventListener("play", () => showState(true));
+au.addEventListener("pause", () => showState(false));
+au.addEventListener("ended", () => showState(false));
+au.addEventListener("error", () => pbs.forEach(b => { b.hidden = true; }));
+const play = async () => { try { au.currentTime = 0; await au.play(); } catch {} };
+const ready = () => pbs.forEach(b => { b.hidden = false; });
+if (au.readyState >= 1) ready(); else au.addEventListener("loadedmetadata", ready, {once: true});
+pbs.forEach(b => b.addEventListener("click", () => { if (!au.paused) au.pause(); else play(); }));
+
+/* Antwortformular */
+const form = $("rsvp"), msg = $("msg");
+let db = null, user = null, uid = null, touched = false;
+const say = (t, cls) => { msg.textContent = t; msg.className = cls || ""; };
+$("musik").addEventListener("input", e => { const q = e.target.value.trim(); $("spot").href = "https://open.spotify.com/search" + (q ? "/" + encodeURIComponent(q) : ""); });
+const val = n => form.querySelector(`input[name=${n}]:checked`)?.value || "";
+const sync = () => {
+  const ja = val("kommt") === "ja";
+  $("more").hidden = !ja;
+  $("bwrap").hidden = val("kommt") === "nein";
+  $("begleit").value = $("bnamen").value.trim() ? "1" : "0";
+  const bn = $("bnamen").value.trim();
+  $("begl-food").hidden = !ja || !bn;
+  $("lg-essen").textContent = bn ? "Essen für dich" : "Essen";
+  $("lg-essenb").textContent = "Essen für " + (bn || "die Begleitung");
+  const wdon = ja && val("wd") === "ja";
+  $("wd-names").hidden = !wdon;
+  if (wdon) {
+    if (!$("wdname").dataset.d) $("wdname").value = $("name").value.trim();
+    if (!$("wdbnamen").dataset.d) $("wdbnamen").value = bn;
+  }
+};
+form.addEventListener("input", e => { touched = true; if (e.target.id === "wdname" || e.target.id === "wdbnamen") e.target.dataset.d = "1"; sync(); });
+form.addEventListener("change", e => { sync(); e.target.closest("fieldset")?.classList.remove("err"); });
+const bnOK = () => $("bnamen").value.trim() !== "";
+const collect = () => {
+  sync();
+  const ja = val("kommt") === "ja";
+  return { name: $("name").value.trim(), kommt: val("kommt"),
+    begleit: ja ? +$("begleit").value : 0, bnamen: ja && $("begleit").value !== "0" ? $("bnamen").value.trim() : "",
+    wd: ja ? val("wd") : "", wdname: ja && val("wd") === "ja" ? $("wdname").value.trim() : "", wdbnamen: ja && val("wd") === "ja" ? $("wdbnamen").value.trim() : "", essen: ja ? val("essen") : "", allergien: ja ? $("allergien").value.trim() : "",
+    essenb: ja && bnOK() ? val("essenb") : "", allergienb: ja && bnOK() ? $("allergienb").value.trim() : "",
+    musik: ja ? $("musik").value.trim() : "", notes: $("notes").value.trim() };
+};
+const setR = (n, v) => { const r = form.querySelector(`input[name=${n}][value="${v}"]`); if (r) r.checked = true; };
+const fill = d => {
+  $("name").value = d.name || ""; setR("kommt", d.kommt); setR("wd", d.wd); setR("essen", d.essen); setR("essenb", d.essenb); $("allergienb").value = d.allergienb || ""; $("wdname").value = d.wdname || ""; $("wdbnamen").value = d.wdbnamen || ""; if (d.wdname) $("wdname").dataset.d = "1"; if (d.wdbnamen) $("wdbnamen").dataset.d = "1";
+  $("begleit").value = String(d.begleit || 0); $("bnamen").value = d.bnamen || ""; $("allergien").value = d.allergien || "";
+  $("musik").value = d.musik || ""; $("notes").value = d.notes || ""; sync();
+};
+const jn = v => v === "ja" ? "Ja" : v === "nein" ? "Nein" : "–";
+const ESSEN = {alles: "Alles", vegetarisch: "Vegetarisch", vegan: "Vegan"};
+const rowsOf = d => d.kommt === "ja" ? [
+  ["Kommt", "Ja"], ["Personen", String(1 + (d.begleit || 0)) + (d.bnamen ? " (mit " + d.bnamen + ")" : "")],
+  ["Welcome Dinner", jn(d.wd) + (d.wd === "ja" && (d.wdname || d.wdbnamen) ? " (" + [d.wdname, d.wdbnamen].filter(Boolean).join(" und ") + ")" : "")], ["Essen", ESSEN[d.essen] || "–"], ["Allergien", d.allergien || "–"],
+  ...(d.bnamen ? [["Essen Begleitung", ESSEN[d.essenb] || "–"], ["Allergien Begleitung", d.allergienb || "–"]] : []),
+  ["Musikwunsch", d.musik || "–"], ["Bemerkungen", d.notes || "–"]
+] : [["Kommt", "Nein"], ["Bemerkungen", d.notes || "–"]];
+const mailText = d => ["Antwort Hochzeit Camille & Oliver", "", "Name: " + d.name, ...rowsOf(d).map(([k, v]) => k + ": " + v)].join("\n");
+const showMail = d => {
+  const body = mailText(d);
+  $("mailaddr").textContent = MAIL;
+  $("mailto").href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("Antwort Hochzeit – " + d.name) + "&body=" + encodeURIComponent(body);
+  $("copy").onclick = async () => { try { await navigator.clipboard.writeText(body); $("copy").textContent = "Kopiert"; } catch { $("copy").textContent = "Kopieren nicht möglich"; } };
+  $("mailbox").hidden = false;
+};
+const showDone = d => {
+  $("doneTitle").textContent = "Danke, " + d.name + "!";
+  $("doneText").textContent = d.kommt === "ja" ? "Wir freuen uns sehr auf euch. Eure Antwort ist gespeichert." : "Schade, dass ihr nicht dabei sein könnt. Eure Antwort ist gespeichert.";
+  $("doneList").innerHTML = rowsOf(d).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
+  form.hidden = true; $("done").hidden = false; $("done").focus({preventScroll: true});
+};
+let last = null;
+$("edit").addEventListener("click", () => { if (last) fill(last); $("done").hidden = true; form.hidden = false; say(""); $("name").focus(); });
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const d = collect(), miss = [];
+  if (!d.name) miss.push("Name");
+  if (!d.kommt) { miss.push("Zusage"); $("fs-kommt").classList.add("err"); }
+  if (d.kommt === "ja" && !d.wd) { miss.push("Welcome Dinner"); $("fs-wd").classList.add("err"); }
+  if (d.kommt === "ja" && !d.essen) { miss.push("Essen"); $("fs-essen").classList.add("err"); }
+  if (d.kommt === "ja" && d.bnamen && !d.essenb) { miss.push("Essen der Begleitung"); $("fs-essenb").classList.add("err"); }
+  if (miss.length) { say("Bitte füllt noch aus: " + miss.join(", ").replace(/, ([^,]*)$/, " und $1") + ".", "bad"); if (!d.name) $("name").focus(); return; }
+  $("mailbox").hidden = true; $("send").disabled = true;
+  try {
+    if (!db || !uid) throw new Error("kein Speicher");
+    await db.doc("rsvps/" + uid).set({ ...d, at: new Date().toISOString() });
+    last = d; say(""); form.reset(); sync(); touched = false; showDone(d);
+  } catch (err) {
+    say("Hier konnte eure Antwort nicht direkt gespeichert werden. Bitte schickt sie uns per E-Mail.", "bad");
+    showMail(d);
+  } finally { $("send").disabled = false; }
+});
+sync();
+
+/* Übersicht für das Brautpaar */
+let rows = [];
+const fmt = s => { const t = new Date(s); return isNaN(t) ? "" : t.toLocaleString("de-CH", {day:"2-digit", month:"2-digit", year:"numeric", hour:"2-digit", minute:"2-digit"}); };
+const pers = r => r.kommt === "ja" || (!r.kommt && r.wd) ? 1 + (+r.begleit || 0) : 0;
+const renderAdmin = list => {
+  rows = list.sort((a, b) => String(b.at).localeCompare(String(a.at)));
+  $("admin").hidden = false;
+  $("total").textContent = "(" + rows.length + ")";
+  const sum = f => rows.reduce((n, r) => n + f(r), 0);
+  const c = [
+    [sum(pers), "Gäste zugesagt"], [rows.filter(r => r.kommt === "nein").length, "Absagen"],
+    [sum(r => r.wd === "ja" ? (r.wdname || !r.wdbnamen ? 1 : 0) + (r.wdbnamen ? 1 : 0) : 0), "beim Welcome Dinner"],
+    [sum(r => (r.essen === "vegetarisch") + (r.essenb === "vegetarisch")), "vegetarisch"], [sum(r => (r.essen === "vegan") + (r.essenb === "vegan")), "vegan"]
+  ];
+  $("counts").innerHTML = c.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join("");
+  $("list").innerHTML = rows.length ? rows.map(r => `<tr><td>${esc(r.name)}</td><td>${jn(r.kommt)}</td><td>${pers(r) || ""}${r.bnamen ? " (" + esc(r.bnamen) + ")" : ""}</td><td>${jn(r.wd)}</td><td>${esc(ESSEN[r.essen] || "")}${r.bnamen ? " / " + esc(ESSEN[r.essenb] || "–") : ""}</td><td>${esc(r.allergien)}${r.allergienb ? " / " + esc(r.allergienb) : ""}</td><td>${esc(r.musik)}</td><td>${esc(r.notes)}</td><td>${esc(fmt(r.at))}</td></tr>`).join("") : `<tr><td colspan="9">Noch keine Antworten.</td></tr>`;
+};
+const exportRows = () => rows.map(r => ({"Name": r.name || "", "Kommt": jn(r.kommt), "Personen": String(pers(r)), "Begleitung": r.bnamen || "", "Welcome Dinner": jn(r.wd), "WD Name": r.wdname || "", "WD Begleitung": r.wdbnamen || "", "Essen": ESSEN[r.essen] || "", "Essen Begleitung": ESSEN[r.essenb] || "", "Allergien": r.allergien || "", "Allergien Begleitung": r.allergienb || "", "Musikwunsch": r.musik || "", "Bemerkungen": r.notes || "", "Eingang": fmt(r.at)}));
+$("export").addEventListener("click", async () => {
+  const data = exportRows(), head = Object.keys(data[0] || {"Name": ""});
+  const clean = s => String(s ?? "").replace(/[\t\n\r]+/g, " ");
+  const tsv = [head, ...data.map(o => head.map(h => o[h]))].map(a => a.map(clean).join("\t")).join("\n");
+  try { await navigator.clipboard.writeText(tsv); $("exmsg").textContent = "Kopiert, in Excel oder Numbers einfügen."; } catch { $("exmsg").textContent = "Kopieren nicht möglich."; }
+});
+addEventListener("claude:export", e => e.detail.setRows("#list", exportRows()));
+
+/* Speicher verbinden (auf claude.ai), sonst bleibt der E-Mail-Weg */
+(async () => {
+  try {
+    if (!window.claude?.use) return;
+    [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
+    if (!db) return;
+    if (user) uid = await user.id();
+    if (uid) {
+      const s = await db.doc("rsvps/" + uid).get();
+      if (s.exists && !touched) { last = s.data(); showDone(last); $("doneText").textContent = "Ihr habt bereits geantwortet. Hier könnt ihr eure Angaben ändern."; }
+    }
+    const admin = user ? await user.canEdit() : false;
+    if (admin) db.collection("rsvps").onSnapshot(snap => renderAdmin(snap.docs.map(d => ({ id: d.id, ...d.data() }))), () => {});
+  } catch (err) { /* ohne Speicher: E-Mail-Weg */ }
+})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
