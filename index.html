@@ -1103,13 +1103,15 @@ form.addEventListener("submit", async e => {
     const r = await fetch("https://api.web3forms.com/submit", {signal: ac.signal, method: "POST", headers: {"Content-Type": "application/json", Accept: "application/json"},
       body: JSON.stringify({access_key: "2103f9d5-b702-49d4-928b-bd769757841c", subject: "Antwort Hochzeit – " + d.name, from_name: "Hochzeit Camille & Oliver", name: d.name, message: mailText(d)})});
     clearTimeout(to);
-    const j = await r.json();
-    if (!r.ok || j.success !== true) throw new Error("Mail");
+    let j = {}; try { j = await r.json(); } catch {}
+    if (!r.ok || j.success !== true) throw new Error("Web3Forms " + r.status + (j.message ? ": " + j.message : ""));
   };
   const viaDb = async () => { if (!db || !uid) throw new Error("kein Speicher"); await db.doc("rsvps/" + uid).set({ ...d, at: new Date().toISOString() }); };
   const res = await Promise.allSettled([viaDb(), viaMail()]);
+  const why = res[1].status === "rejected" ? String(res[1].reason && res[1].reason.message || res[1].reason) : "";
+  if (why) console.warn("Mailversand:", why);
   if (res.some(x => x.status === "fulfilled")) { last = d; say(""); form.reset(); sync(); touched = false; showDone(d); }
-  else { say("Eure Antwort konnte gerade nicht gesendet werden. Bitte schickt sie uns per E-Mail.", "bad"); showMail(d); }
+  else { say("Eure Antwort konnte gerade nicht gesendet werden. Bitte schickt sie uns per E-Mail." + (why ? " (" + why + ")" : ""), "bad"); showMail(d); }
   $("send").disabled = false; $("send").textContent = "Antwort senden";
 });
 sync();
