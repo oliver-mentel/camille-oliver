@@ -1097,14 +1097,14 @@ form.addEventListener("submit", async e => {
   if (d.kommt === "ja" && d.bnamen && !d.essenb) { miss.push("Essen der Begleitung"); $("fs-essenb").classList.add("err"); }
   if (miss.length) { say("Bitte füllt noch aus: " + miss.join(", ").replace(/, ([^,]*)$/, " und $1") + ".", "bad"); if (!d.name) $("name").focus(); return; }
   $("mailbox").hidden = true; $("send").disabled = true; $("send").textContent = "Wird gesendet …"; say("");
-  /* Antwort per E-Mail an MAIL (Dienst FormSubmit) und, wo vorhanden, in die Datenbank */
+  /* Antwort per E-Mail an MAIL (Dienst Web3Forms) und, wo vorhanden, in die Datenbank */
   const viaMail = async () => {
     const ac = new AbortController(), to = setTimeout(() => ac.abort(), 10000);
-    const r = await fetch("https://formsubmit.co/ajax/" + MAIL, {signal: ac.signal, method: "POST", headers: {"Content-Type": "application/json", Accept: "application/json"},
-      body: JSON.stringify({_subject: "Antwort Hochzeit – " + d.name, _captcha: "false", _template: "box", Name: d.name, Antwort: mailText(d)})});
+    const r = await fetch("https://api.web3forms.com/submit", {signal: ac.signal, method: "POST", headers: {"Content-Type": "application/json", Accept: "application/json"},
+      body: JSON.stringify({access_key: "2103f9d5-b702-49d4-928b-bd769757841c", subject: "Antwort Hochzeit – " + d.name, from_name: "Hochzeit Camille & Oliver", name: d.name, message: mailText(d)})});
     clearTimeout(to);
     const j = await r.json();
-    if (!r.ok || String(j.success) !== "true") throw new Error("Mail");
+    if (!r.ok || j.success !== true) throw new Error("Mail");
   };
   const viaDb = async () => { if (!db || !uid) throw new Error("kein Speicher"); await db.doc("rsvps/" + uid).set({ ...d, at: new Date().toISOString() }); };
   const res = await Promise.allSettled([viaDb(), viaMail()]);
