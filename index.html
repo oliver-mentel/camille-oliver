@@ -528,7 +528,7 @@ footer p{margin:0;color:rgba(245,241,232,.78)}
 <div class="sub" id="shuttle">
 <p class="kick rv">Shuttle</p>
 <h2 class="rv">Wie kommt ihr zur Location</h2>
-<p class="lead rv" style="margin-top:24px">Am Hochzeitstag holt euch ein Shuttle ab und bringt euch zur Location und wieder zurück. Ihr meldet euch dafür weiter unten bei der Anmeldung an.</p>
+<p class="lead rv" style="margin-top:24px">Am Hochzeitstag holt euch ein Shuttle ab und bringt euch zur Location und wieder zurück. Wo genau ihr abgeholt werdet, schreiben wir euch, sobald ihr wisst, in welchem Hotel ihr übernachtet.</p>
 <div class="travel two">
 <div class="rv"><h3>Valeggio sul Mincio</h3><p>Ca. 7 Minuten bis zur Location.<br>Abholort und Zeit folgen.</p></div>
 <div class="rv"><h3>Borghetto</h3><p>Ca. 4 Minuten bis zur Location.<br>Abholort und Zeit folgen.</p></div>
@@ -638,16 +638,6 @@ footer p{margin:0;color:rgba(245,241,232,.78)}
 </div>
 </fieldset>
 
-<fieldset id="fs-shuttle" style="margin-top:20px">
-<legend>Shuttle am Samstag</legend>
-<p class="info">Hin und zurück, auch für deine Begleitung</p>
-<div class="ch">
-<input type="radio" id="sh-v" name="shuttle" value="Valeggio"><label for="sh-v"><b>Valeggio</b><span>Ab Valeggio</span></label>
-<input type="radio" id="sh-b" name="shuttle" value="Borghetto"><label for="sh-b"><b>Borghetto</b><span>Ab Borghetto</span></label>
-<input type="radio" id="sh-n" name="shuttle" value="kein"><label for="sh-n"><b>Kein Shuttle</b><span>Wir kommen selbst</span></label>
-</div>
-</fieldset>
-
 <fieldset id="fs-essen">
 <legend id="lg-essen">Essen</legend>
 <div class="ch">
@@ -703,7 +693,7 @@ footer p{margin:0;color:rgba(245,241,232,.78)}
 <p class="kick" style="margin:0 0 10px">Nur für euch sichtbar</p>
 <h3>Eingegangene Antworten <span id="total"></span></h3>
 <div class="cnts" id="counts"></div>
-<table class="stack"><thead><tr><th>Name</th><th>Kommt</th><th>Personen</th><th>Welcome Dinner</th><th>Shuttle</th><th>Essen</th><th>Allergien</th><th>Musik</th><th>Bemerkungen</th><th>Eingang</th></tr></thead><tbody id="list"></tbody></table>
+<table class="stack"><thead><tr><th>Name</th><th>Kommt</th><th>Personen</th><th>Welcome Dinner</th><th>Essen</th><th>Allergien</th><th>Musik</th><th>Bemerkungen</th><th>Eingang</th></tr></thead><tbody id="list"></tbody></table>
 <button class="btn ghost" type="button" id="export" style="margin-top:18px">Als Tabelle kopieren</button>
 <span class="small" id="exmsg" style="margin-left:10px"></span>
 </div>
@@ -1051,22 +1041,21 @@ const collect = () => {
   const ja = val("kommt") === "ja";
   return { name: $("name").value.trim(), kommt: val("kommt"),
     begleit: ja ? +$("begleit").value : 0, bnamen: ja && $("begleit").value !== "0" ? $("bnamen").value.trim() : "",
-    wd: ja ? val("wd") : "", wdname: ja && val("wd") === "ja" ? $("wdname").value.trim() : "", wdbnamen: ja && val("wd") === "ja" ? $("wdbnamen").value.trim() : "", essen: ja ? val("essen") : "", shuttle: ja ? val("shuttle") : "", allergien: ja ? $("allergien").value.trim() : "",
+    wd: ja ? val("wd") : "", wdname: ja && val("wd") === "ja" ? $("wdname").value.trim() : "", wdbnamen: ja && val("wd") === "ja" ? $("wdbnamen").value.trim() : "", essen: ja ? val("essen") : "", allergien: ja ? $("allergien").value.trim() : "",
     essenb: ja && bnOK() ? val("essenb") : "", allergienb: ja && bnOK() ? $("allergienb").value.trim() : "",
     musik: ja ? $("musik").value.trim() : "", notes: $("notes").value.trim() };
 };
 const setR = (n, v) => { const r = form.querySelector(`input[name=${n}][value="${v}"]`); if (r) r.checked = true; };
 const fill = d => {
-  $("name").value = d.name || ""; setR("kommt", d.kommt); setR("wd", d.wd); setR("shuttle", d.shuttle); setR("essen", d.essen); setR("essenb", d.essenb); $("allergienb").value = d.allergienb || ""; $("wdname").value = d.wdname || ""; $("wdbnamen").value = d.wdbnamen || ""; if (d.wdname) $("wdname").dataset.d = "1"; if (d.wdbnamen) $("wdbnamen").dataset.d = "1";
+  $("name").value = d.name || ""; setR("kommt", d.kommt); setR("wd", d.wd); setR("essen", d.essen); setR("essenb", d.essenb); $("allergienb").value = d.allergienb || ""; $("wdname").value = d.wdname || ""; $("wdbnamen").value = d.wdbnamen || ""; if (d.wdname) $("wdname").dataset.d = "1"; if (d.wdbnamen) $("wdbnamen").dataset.d = "1";
   $("begleit").value = String(d.begleit || 0); $("bnamen").value = d.bnamen || ""; $("allergien").value = d.allergien || "";
   $("musik").value = d.musik || ""; $("notes").value = d.notes || ""; sync();
 };
 const jn = v => v === "ja" ? "Ja" : v === "nein" ? "Nein" : "–";
-const SHUT = {Valeggio: "Ab Valeggio", Borghetto: "Ab Borghetto", kein: "Kein Shuttle"};
 const ESSEN = {alles: "Alles", vegetarisch: "Vegetarisch", vegan: "Vegan"};
 const rowsOf = d => d.kommt === "ja" ? [
   ["Kommt", "Ja"], ["Personen", String(1 + (d.begleit || 0)) + (d.bnamen ? " (mit " + d.bnamen + ")" : "")],
-  ["Welcome Dinner", jn(d.wd) + (d.wd === "ja" && (d.wdname || d.wdbnamen) ? " (" + [d.wdname, d.wdbnamen].filter(Boolean).join(" und ") + ")" : "")], ["Shuttle", SHUT[d.shuttle] || "–"], ["Essen", ESSEN[d.essen] || "–"], ["Allergien", d.allergien || "–"],
+  ["Welcome Dinner", jn(d.wd) + (d.wd === "ja" && (d.wdname || d.wdbnamen) ? " (" + [d.wdname, d.wdbnamen].filter(Boolean).join(" und ") + ")" : "")], ["Essen", ESSEN[d.essen] || "–"], ["Allergien", d.allergien || "–"],
   ...(d.bnamen ? [["Essen Begleitung", ESSEN[d.essenb] || "–"], ["Allergien Begleitung", d.allergienb || "–"]] : []),
   ["Musikwunsch", d.musik || "–"], ["Bemerkungen", d.notes || "–"]
 ] : [["Kommt", "Nein"], ["Bemerkungen", d.notes || "–"]];
@@ -1083,6 +1072,7 @@ const showDone = d => {
   $("doneText").textContent = d.kommt === "ja" ? "Wir freuen uns sehr auf euch. Eure Antwort ist bei uns angekommen." : "Schade, dass ihr nicht dabei sein könnt. Eure Antwort ist bei uns angekommen.";
   $("doneList").innerHTML = rowsOf(d).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
   form.hidden = true; $("done").hidden = false; $("done").focus({preventScroll: true});
+  const top = $("anmeldung").getBoundingClientRect().top + scrollY - 70; scrollTo({top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
 };
 let last = null;
 $("edit").addEventListener("click", () => { if (last) fill(last); $("done").hidden = true; form.hidden = false; say(""); $("name").focus(); });
@@ -1092,7 +1082,6 @@ form.addEventListener("submit", async e => {
   if (!d.name) miss.push("Name");
   if (!d.kommt) { miss.push("Zusage"); $("fs-kommt").classList.add("err"); }
   if (d.kommt === "ja" && !d.wd) { miss.push("Welcome Dinner"); $("fs-wd").classList.add("err"); }
-  if (d.kommt === "ja" && !d.shuttle) { miss.push("Shuttle"); $("fs-shuttle").classList.add("err"); }
   if (d.kommt === "ja" && !d.essen) { miss.push("Essen"); $("fs-essen").classList.add("err"); }
   if (d.kommt === "ja" && d.bnamen && !d.essenb) { miss.push("Essen der Begleitung"); $("fs-essenb").classList.add("err"); }
   if (miss.length) { say("Bitte füllt noch aus: " + miss.join(", ").replace(/, ([^,]*)$/, " und $1") + ".", "bad"); if (!d.name) $("name").focus(); return; }
@@ -1131,9 +1120,9 @@ const renderAdmin = list => {
     [sum(r => (r.essen === "vegetarisch") + (r.essenb === "vegetarisch")), "vegetarisch"], [sum(r => (r.essen === "vegan") + (r.essenb === "vegan")), "vegan"]
   ];
   $("counts").innerHTML = c.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join("");
-  $("list").innerHTML = rows.length ? rows.map(r => `<tr><td>${esc(r.name)}</td><td>${jn(r.kommt)}</td><td>${pers(r) || ""}${r.bnamen ? " (" + esc(r.bnamen) + ")" : ""}</td><td>${jn(r.wd)}</td><td>${esc(SHUT[r.shuttle] || "")}</td><td>${esc(ESSEN[r.essen] || "")}${r.bnamen ? " / " + esc(ESSEN[r.essenb] || "–") : ""}</td><td>${esc(r.allergien)}${r.allergienb ? " / " + esc(r.allergienb) : ""}</td><td>${esc(r.musik)}</td><td>${esc(r.notes)}</td><td>${esc(fmt(r.at))}</td></tr>`).join("") : `<tr><td colspan="10">Noch keine Antworten.</td></tr>`;
+  $("list").innerHTML = rows.length ? rows.map(r => `<tr><td>${esc(r.name)}</td><td>${jn(r.kommt)}</td><td>${pers(r) || ""}${r.bnamen ? " (" + esc(r.bnamen) + ")" : ""}</td><td>${jn(r.wd)}</td><td>${esc(ESSEN[r.essen] || "")}${r.bnamen ? " / " + esc(ESSEN[r.essenb] || "–") : ""}</td><td>${esc(r.allergien)}${r.allergienb ? " / " + esc(r.allergienb) : ""}</td><td>${esc(r.musik)}</td><td>${esc(r.notes)}</td><td>${esc(fmt(r.at))}</td></tr>`).join("") : `<tr><td colspan="10">Noch keine Antworten.</td></tr>`;
 };
-const exportRows = () => rows.map(r => ({"Name": r.name || "", "Kommt": jn(r.kommt), "Personen": String(pers(r)), "Begleitung": r.bnamen || "", "Welcome Dinner": jn(r.wd), "Shuttle": SHUT[r.shuttle] || "", "WD Name": r.wdname || "", "WD Begleitung": r.wdbnamen || "", "Essen": ESSEN[r.essen] || "", "Essen Begleitung": ESSEN[r.essenb] || "", "Allergien": r.allergien || "", "Allergien Begleitung": r.allergienb || "", "Musikwunsch": r.musik || "", "Bemerkungen": r.notes || "", "Eingang": fmt(r.at)}));
+const exportRows = () => rows.map(r => ({"Name": r.name || "", "Kommt": jn(r.kommt), "Personen": String(pers(r)), "Begleitung": r.bnamen || "", "Welcome Dinner": jn(r.wd), "WD Name": r.wdname || "", "WD Begleitung": r.wdbnamen || "", "Essen": ESSEN[r.essen] || "", "Essen Begleitung": ESSEN[r.essenb] || "", "Allergien": r.allergien || "", "Allergien Begleitung": r.allergienb || "", "Musikwunsch": r.musik || "", "Bemerkungen": r.notes || "", "Eingang": fmt(r.at)}));
 $("export").addEventListener("click", async () => {
   const data = exportRows(), head = Object.keys(data[0] || {"Name": ""});
   const clean = s => String(s ?? "").replace(/[\t\n\r]+/g, " ");
