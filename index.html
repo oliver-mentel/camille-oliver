@@ -1096,11 +1096,13 @@ form.addEventListener("submit", async e => {
   if (d.kommt === "ja" && !d.essen) { miss.push("Essen"); $("fs-essen").classList.add("err"); }
   if (d.kommt === "ja" && d.bnamen && !d.essenb) { miss.push("Essen der Begleitung"); $("fs-essenb").classList.add("err"); }
   if (miss.length) { say("Bitte füllt noch aus: " + miss.join(", ").replace(/, ([^,]*)$/, " und $1") + ".", "bad"); if (!d.name) $("name").focus(); return; }
-  $("mailbox").hidden = true; $("send").disabled = true;
+  $("mailbox").hidden = true; $("send").disabled = true; $("send").textContent = "Wird gesendet …"; say("");
   /* Antwort per E-Mail an MAIL (Dienst FormSubmit) und, wo vorhanden, in die Datenbank */
   const viaMail = async () => {
-    const r = await fetch("https://formsubmit.co/ajax/" + MAIL, {method: "POST", headers: {"Content-Type": "application/json", Accept: "application/json"},
+    const ac = new AbortController(), to = setTimeout(() => ac.abort(), 10000);
+    const r = await fetch("https://formsubmit.co/ajax/" + MAIL, {signal: ac.signal, method: "POST", headers: {"Content-Type": "application/json", Accept: "application/json"},
       body: JSON.stringify({_subject: "Antwort Hochzeit – " + d.name, _captcha: "false", _template: "box", Name: d.name, Antwort: mailText(d)})});
+    clearTimeout(to);
     const j = await r.json();
     if (!r.ok || String(j.success) !== "true") throw new Error("Mail");
   };
@@ -1108,7 +1110,7 @@ form.addEventListener("submit", async e => {
   const res = await Promise.allSettled([viaDb(), viaMail()]);
   if (res.some(x => x.status === "fulfilled")) { last = d; say(""); form.reset(); sync(); touched = false; showDone(d); }
   else { say("Eure Antwort konnte gerade nicht gesendet werden. Bitte schickt sie uns per E-Mail.", "bad"); showMail(d); }
-  $("send").disabled = false;
+  $("send").disabled = false; $("send").textContent = "Antwort senden";
 });
 sync();
 
