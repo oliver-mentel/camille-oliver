@@ -1080,7 +1080,7 @@ const showMail = d => {
 };
 const showDone = d => {
   $("doneTitle").textContent = "Danke, " + d.name + "!";
-  $("doneText").textContent = d.kommt === "ja" ? "Wir freuen uns sehr auf euch. Eure Antwort ist gespeichert." : "Schade, dass ihr nicht dabei sein könnt. Eure Antwort ist gespeichert.";
+  $("doneText").textContent = d.kommt === "ja" ? "Wir freuen uns sehr auf euch. Eure Antwort ist bei uns angekommen." : "Schade, dass ihr nicht dabei sein könnt. Eure Antwort ist bei uns angekommen.";
   $("doneList").innerHTML = rowsOf(d).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
   form.hidden = true; $("done").hidden = false; $("done").focus({preventScroll: true});
 };
@@ -1097,14 +1097,18 @@ form.addEventListener("submit", async e => {
   if (d.kommt === "ja" && d.bnamen && !d.essenb) { miss.push("Essen der Begleitung"); $("fs-essenb").classList.add("err"); }
   if (miss.length) { say("Bitte füllt noch aus: " + miss.join(", ").replace(/, ([^,]*)$/, " und $1") + ".", "bad"); if (!d.name) $("name").focus(); return; }
   $("mailbox").hidden = true; $("send").disabled = true;
-  try {
-    if (!db || !uid) throw new Error("kein Speicher");
-    await db.doc("rsvps/" + uid).set({ ...d, at: new Date().toISOString() });
-    last = d; say(""); form.reset(); sync(); touched = false; showDone(d);
-  } catch (err) {
-    say("Hier konnte eure Antwort nicht direkt gespeichert werden. Bitte schickt sie uns per E-Mail.", "bad");
-    showMail(d);
-  } finally { $("send").disabled = false; }
+  /* Antwort per E-Mail an MAIL (Dienst FormSubmit) und, wo vorhanden, in die Datenbank */
+  const viaMail = async () => {
+    const r = await fetch("https://formsubmit.co/ajax/" + MAIL, {method: "POST", headers: {"Content-Type": "application/json", Accept: "application/json"},
+      body: JSON.stringify({_subject: "Antwort Hochzeit – " + d.name, _captcha: "false", _template: "box", Name: d.name, Antwort: mailText(d)})});
+    const j = await r.json();
+    if (!r.ok || String(j.success) !== "true") throw new Error("Mail");
+  };
+  const viaDb = async () => { if (!db || !uid) throw new Error("kein Speicher"); await db.doc("rsvps/" + uid).set({ ...d, at: new Date().toISOString() }); };
+  const res = await Promise.allSettled([viaDb(), viaMail()]);
+  if (res.some(x => x.status === "fulfilled")) { last = d; say(""); form.reset(); sync(); touched = false; showDone(d); }
+  else { say("Eure Antwort konnte gerade nicht gesendet werden. Bitte schickt sie uns per E-Mail.", "bad"); showMail(d); }
+  $("send").disabled = false;
 });
 sync();
 
