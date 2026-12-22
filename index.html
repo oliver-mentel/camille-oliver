@@ -1069,7 +1069,7 @@ const showMail = d => {
 };
 const showDone = d => {
   $("doneTitle").textContent = "Danke, " + d.name + "!";
-  $("doneText").textContent = d.kommt === "ja" ? "Wir freuen uns sehr auf euch. Eure Antwort ist bei uns angekommen." : "Schade, dass ihr nicht dabei sein könnt. Eure Antwort ist bei uns angekommen.";
+  $("doneText").textContent = d.kommt === "ja" ? (d.begleit > 0 ? "Wir freuen uns auf euch!" : "Wir freuen uns auf dich!") : "Schade, dass du nicht dabei sein kannst. Danke für deine Antwort.";
   $("doneList").innerHTML = rowsOf(d).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
   form.hidden = true; $("done").hidden = false; $("done").focus({preventScroll: true});
   const top = $("anmeldung").getBoundingClientRect().top + scrollY - 70; scrollTo({top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
