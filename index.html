@@ -721,7 +721,8 @@ const HOTELS = [
   {g:"v", x0:570, y0:350, s:"Eden", n:"Hotel Eden", t:"Hotel", x:"Im Zentrum, nahe Castello Scaligero.", url:"https://www.booking.com/hotel/it/eden-valeggio-sul-mincio.de.html"},
   {g:"v", x0:610, y0:350, s:"Ombretta", n:"B&B Ombretta", t:"B&B", x:"Im Zentrum von Valeggio."},
   {g:"v", x0:630, y0:230, s:"Il Cavallino", n:"Il Cavallino", t:"Restaurant und Unterkunft", x:"Im Zentrum von Valeggio."},
-  {g:"v", x0:580, y0:210, s:"La Rocchetta", n:"B&B la Rocchetta", t:"B&B", x:"Am Ortseingang von Valeggio."}
+  {g:"v", x0:580, y0:210, s:"La Rocchetta", n:"B&B la Rocchetta", t:"B&B", x:"Am Ortseingang von Valeggio."},
+  {g:"v", x0:690, y0:140, s:"La Tamerice", n:"B&B La Tamerice", t:"B&B", x:"Beim Park Giardino Sigurtà."}
 ];
 const GROUPS = {b:"Borghetto", v:"Valeggio sul Mincio"};
 
@@ -748,7 +749,7 @@ $("hotelList").innerHTML = Object.keys(GROUPS).map(g => `<div class="hgrp"><h3 c
 {
   /* Karte: gezeichnet im Stil der Website, Lage grob nach Google Maps. Hotels mit Nummern, Hover verbindet Karte und Liste. */
   const LOC = "https://www.google.com/maps/place/La+Finestra+sul+Fiume/@45.357724,10.727433,722m";
-  const POS = [[330, 290], [347, 342], [352, 312], [300, 318], [296, 288], [766, 426], [617, 354], [636, 228], [583, 207]];
+  const POS = [[330, 290], [347, 342], [352, 312], [300, 318], [296, 288], [766, 426], [617, 354], [636, 228], [583, 207], [690, 140]];
   const WED = [430, 138];
   const P = (d, w, c, extra = "") => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
   const road = (d, w) => P(d, w + 3.5, "#D8CDB6") + P(d, w, "#FBF9F3");
