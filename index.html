@@ -231,7 +231,7 @@ nav .in{display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px)}
 .hleg{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:14px;font-size:14px;color:var(--soft)}
 .hleg span{display:inline-flex;align-items:center;gap:8px}
 .hleg .link{margin-left:auto}
-.hleg .attr{flex-basis:100%;font-size:12px}.hleg .attr a{color:inherit}
+.hleg .attr{display:block;flex-basis:100%;font-size:12px}.hleg .attr a{color:inherit}
 .lg{display:inline-block;width:14px;height:14px}
 .lg.ho{border-radius:50%;background:#596B4D}
 .lg.shu{width:22px;height:0;border-top:3px dashed #A99B87}
@@ -747,7 +747,7 @@ $("hotelList").innerHTML = Object.keys(GROUPS).map(g => `<div class="hgrp"><h3 c
 {
   /* Karte: gezeichnet im Stil der Website, Lage grob nach Google Maps. Hotels mit Nummern, Hover verbindet Karte und Liste. */
   const LOC = "https://www.google.com/maps/place/La+Finestra+sul+Fiume/@45.357724,10.727433,722m";
-  const POS = [[318, 296], [345, 330], [296, 342], [378, 350], [764, 426], [790, 300], [640, 448], [672, 362]];
+  const POS = [[322, 296], [347, 340], [350, 309], [298, 314], [764, 426], [790, 300], [640, 448], [672, 362]];
   const WED = [430, 138];
   const P = (d, w, c, extra = "") => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
   const road = (d, w) => P(d, w + 3.5, "#D8CDB6") + P(d, w, "#FBF9F3");
