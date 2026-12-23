@@ -447,7 +447,7 @@ footer p{margin:0;color:rgba(245,241,232,.78)}
 <button class="snd" type="button" id="play" aria-pressed="false" hidden><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Klang des Gartens</span></button>
 </div>
 </div>
-<audio id="gruss" src="gruss-schleife.mp3" preload="auto" loop></audio>
+<audio id="gruss" src="klang-garten.mp3?v=2" preload="auto" loop></audio>
 </header>
 
 <section id="einladung" class="band">
@@ -458,7 +458,7 @@ footer p{margin:0;color:rgba(245,241,232,.78)}
 <p class="sig rv"><span class="inscr">Camille <span class="amp">&amp;</span> Oliver</span><span class="hdate">27.05.2028</span></p>
 <p class="count rv" id="countdown">Noch <b id="days"></b> <span id="daysLabel">Tage</span></p>
 </div>
-<div class="win mini rv"><div class="surround"><span class="key"></span></div><div class="jamb"></div><div class="reveal"><video id="invimg" src="fotos/weide-video.mp4" poster="fotos/weide-video.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-label="Eine Trauerweide hängt über den Mincio, daneben eine Wiese am Ufer" width="540" height="960"></video></div><div class="blind"></div><div class="doors"><div class="door l"><svg viewBox="0 0 460 1470" aria-hidden="true"><use href="#sDoor"/></svg><i class="edge"></i></div><div class="door r"><svg viewBox="0 0 460 1470" aria-hidden="true"><use href="#sDoor"/></svg><i class="edge"></i></div></div><div class="sill"></div></div>
+<div class="win mini rv"><div class="surround"><span class="key"></span></div><div class="jamb"></div><div class="reveal"><video id="invimg" src="fotos/weide-video.mp4?v=2" poster="fotos/weide-video.jpg?v=2" muted loop playsinline preload="none" disablepictureinpicture aria-label="Eine Trauerweide hängt über den Mincio, daneben eine Wiese am Ufer" width="540" height="960"></video></div><div class="blind"></div><div class="doors"><div class="door l"><svg viewBox="0 0 460 1470" aria-hidden="true"><use href="#sDoor"/></svg><i class="edge"></i></div><div class="door r"><svg viewBox="0 0 460 1470" aria-hidden="true"><use href="#sDoor"/></svg><i class="edge"></i></div></div><div class="sill"></div></div>
 </section>
 
 <section id="tag" class="band">
@@ -980,6 +980,9 @@ const fadeTo = (v, ms, done) => {
 };
 const toggleWin = w => {
   const open = w.classList.toggle("open");
+  /* Ein Video im Fenster läuft nur, solange das Fenster offen ist */
+  const vid = w.querySelector("video");
+  if (vid) { if (open) { vid.preload = "auto"; vid.play().catch(() => {}); } else vid.pause(); }
   if (open) {
     if (au.paused) { au.volume = 0; play(); }
     fadeTo(1, 1500);
@@ -999,17 +1002,6 @@ const navLinks = [...document.querySelectorAll("#links a")];
 const MAP = {einladung: "tag", tag: "tag", location: "location", ablauf: "ablauf", anreise: "anreise", shuttle: "anreise", hotels: "hotels", dresscode: "dresscode", anmeldung: "anmeldung"};
 const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + MAP[e.target.id])); }), {rootMargin: "-45% 0px -50% 0px"});
 Object.keys(MAP).forEach(id => spy.observe($(id)));
-
-/* Video im Fenster: läuft als Schleife, solange es im Bild ist (spart Akku und Daten) */
-{
-  const vid = $("invimg");
-  if (vid.play && !calm) {
-    const vio = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { vid.preload = "auto"; vid.play().catch(() => {}); } else vid.pause();
-    }), {threshold: .15});
-    vio.observe(vid);
-  }
-}
 
 /* Scroll-Effekte */
 const pars = [$("invimg"), $("lpimg")];
@@ -1055,9 +1047,9 @@ const play = async () => { try { au.currentTime = 0; await au.play(); } catch {}
 au.addEventListener("pause", () => { fadeId++; au.volume = 1; });
 const ready = () => pbs.forEach(b => { b.hidden = false; });
 if (au.readyState >= 1) ready(); else au.addEventListener("loadedmetadata", ready, {once: true});
-/* Beim ersten Scrollen versuchen (Browser erlauben es nicht überall; sonst bleibt es beim Knopf) */
+/* Sobald das grosse Fenster ganz offen ist, den Klang versuchen (Browser erlauben es nicht überall; sonst bleibt es beim Knopf) */
 let tried = false;
-const autoTry = () => { if (tried) return; if (scrollY < 80) return; tried = true; removeEventListener("scroll", autoTry); if (au.paused) { au.volume = 0; au.play().then(() => fadeTo(1, 1500)).catch(() => { au.volume = 1; }); } };
+const autoTry = () => { if (tried) return; if (heroP() < .55) return; tried = true; removeEventListener("scroll", autoTry); if (au.paused) { au.volume = 0; au.play().then(() => fadeTo(1, 1500)).catch(() => { au.volume = 1; }); } };
 addEventListener("scroll", autoTry, {passive: true});
 pbs.forEach(b => b.addEventListener("click", () => { if (!au.paused) au.pause(); else play(); }));
 
