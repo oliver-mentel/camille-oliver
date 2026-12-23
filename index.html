@@ -495,7 +495,7 @@ footer p{margin:0;color:rgba(245,241,232,.78)}
 <h2 class="rv">La Finestra sul Fiume</h2>
 <p class="lead rv" style="margin-top:24px">Wir feiern draussen, mitten im Grünen, direkt am Fluss – und freuen uns, diesen Ort mit euch zu teilen.</p>
 <p class="addr rv">Vicolo Sega 2<br>37067 Valeggio sul Mincio VR, Italien</p>
-<div class="links2 rv"><a class="link" href="https://www.google.com/maps/d/viewer?mid=1EMN5sU4dJ22TU5meKnY3TSxRslWaZnQ&amp;ll=45.35418647451122%2C10.728553659641591&amp;z=16" target="_blank" rel="noopener">In Google Maps öffnen</a><a class="link" href="https://www.lafinestrasulfiume.it/" target="_blank" rel="noopener">Website der Location</a></div>
+<div class="links2 rv"><a class="link" href="https://www.google.com/maps/place/La+Finestra+sul+Fiume/@45.357724,10.727433,17z/data=!3m1!5s0x4781c31f68e0ed87:0x3e21a0ff36c33b88!4m10!3m9!1s0x4781c31f664d2e8f:0x931644199aeb8aee!5m3!1s2027-01-03!4m1!1i2!8m2!3d45.3573959!4d10.7271141!16s%2Fg%2F1tdzkf42" target="_blank" rel="noopener">In Google Maps öffnen</a><a class="link" href="https://www.lafinestrasulfiume.it/" target="_blank" rel="noopener">Website der Location</a></div>
 </div>
 </div>
 </div>
@@ -719,10 +719,10 @@ const HOTELS = [
   {g:"b", x0:350, y0:250, s:"Villa Borghetto", n:"Relais Villa Borghetto", t:"Relais, nur für Erwachsene", x:"Pool und Garten."},
   {g:"b", x0:300, y0:300, s:"Faccioli", n:"Hotel Faccioli", t:"Hotel", x:"Via Giambattista Tiepolo, mitten im Dorf."},
   {g:"v", x0:570, y0:350, s:"Eden", n:"Hotel Eden", t:"Hotel", x:"Im Zentrum, nahe Castello Scaligero.", url:"https://www.booking.com/hotel/it/eden-valeggio-sul-mincio.de.html"},
-  {g:"v", x0:610, y0:350, s:"Ombretta", n:"B&B Ombretta", t:"B&B", x:"Im Zentrum von Valeggio."},
-  {g:"v", x0:630, y0:230, s:"Il Cavallino", n:"Il Cavallino", t:"Restaurant und Unterkunft", x:"Im Zentrum von Valeggio."},
-  {g:"v", x0:580, y0:210, s:"La Rocchetta", n:"B&B la Rocchetta", t:"B&B", x:"Am Ortseingang von Valeggio."},
-  {g:"v", x0:690, y0:140, s:"La Tamerice", n:"B&B La Tamerice", t:"B&B", x:"Beim Park Giardino Sigurtà."}
+  {g:"v", x0:610, y0:350, s:"Ombretta", n:"B&B Ombretta", t:"B&B", x:"Im Zentrum von Valeggio.", url:"https://www.upps.it/main/book_rooms.php?hotel_id=3476&lang=en"},
+  {g:"v", x0:630, y0:230, s:"Il Cavallino", n:"Il Cavallino", t:"Locanda mit Restaurant", x:"Im Zentrum von Valeggio.", url:"https://www.booking.com/hotel/it/locanda-il-cavallino-valeggio-sul-mincio3.de.html"},
+  {g:"v", x0:580, y0:210, s:"La Rocchetta", n:"B&B la Rocchetta", t:"B&B", x:"Am Ortseingang von Valeggio.", url:"https://www.booking.com/hotel/it/b-valeggio-sul-mincio.de.html"},
+  {g:"v", x0:690, y0:140, s:"La Tamerice", n:"B&B La Tamerice", t:"B&B", x:"Beim Park Giardino Sigurtà.", url:"https://www.booking.com/hotel/it/b-amp-b-la-tamerice.de.html"}
 ];
 const GROUPS = {b:"Borghetto", v:"Valeggio sul Mincio"};
 
@@ -748,7 +748,7 @@ $("hotelList").innerHTML = Object.keys(GROUPS).map(g => `<div class="hgrp"><h3 c
 }).join("") + `</div></div>`).join("");
 {
   /* Karte: gezeichnet im Stil der Website, Lage grob nach Google Maps. Hotels mit Nummern, Hover verbindet Karte und Liste. */
-  const LOC = "https://www.google.com/maps/place/La+Finestra+sul+Fiume/@45.357724,10.727433,722m";
+  const LOC = "https://www.google.com/maps/place/La+Finestra+sul+Fiume/@45.357724,10.727433,17z/data=!3m1!5s0x4781c31f68e0ed87:0x3e21a0ff36c33b88!4m10!3m9!1s0x4781c31f664d2e8f:0x931644199aeb8aee!5m3!1s2027-01-03!4m1!1i2!8m2!3d45.3573959!4d10.7271141!16s%2Fg%2F1tdzkf42";
   const POS = [[330, 290], [347, 342], [352, 312], [300, 318], [296, 288], [766, 426], [617, 354], [636, 228], [583, 207], [690, 140]];
   const WED = [430, 138];
   const P = (d, w, c, extra = "") => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
