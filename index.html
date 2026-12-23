@@ -203,48 +203,45 @@ nav .in{display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px)}
 .travel p{color:var(--soft);margin:0 0 .6em}
 .travel.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:clamp(28px,4vw,48px)}
 @media(max-width:820px){.travel,.travel.two{grid-template-columns:minmax(0,1fr)}}
-.mapframe{display:block;width:100%;height:clamp(420px,46vw,580px);border:0;border-radius:6px;background:#EAE3D5}
-.mapimg{position:relative;border-radius:6px;overflow:hidden;background:#EAE3D5}
-.mapimg img{display:block;width:100%;height:auto}
-.mcr{position:absolute;right:0;bottom:0;font:11px/1 var(--sans);background:rgba(245,241,232,.85);color:var(--soft);padding:4px 7px;text-decoration:none}
-.mpin{position:absolute;width:0;height:0;text-decoration:none;color:var(--char)}
-.mpin .mk{position:absolute;left:-15px;top:-15px;transition:transform .2s}
-.mpin .mk.loc{left:-19px;top:-19px}
-.mpin b{position:absolute;left:24px;top:-13px;white-space:nowrap;font:500 15px/1 var(--sans);background:rgba(245,241,232,.92);padding:6px 10px;border-radius:999px;box-shadow:0 1px 4px rgba(40,32,20,.2)}
-.mpin:hover b{background:var(--forest);color:var(--ivory)}
-@media(max-width:640px){.mpin b{font-size:12px;padding:5px 8px;left:20px;top:-11px}.mk{width:26px;height:26px;font-size:12px}.mpin .mk{left:-13px;top:-13px}.mpin .mk.loc{width:32px;height:32px;left:-16px;top:-16px}}
-.mk{width:30px;height:30px;border-radius:50%;background:#596B4D;border:2.5px solid #F5F1E8;color:#F5F1E8;font:600 13px/1 var(--sans);display:grid;place-items:center;box-shadow:0 2px 7px rgba(40,32,20,.3)}
-.mk.loc{width:38px;height:38px;background:#34483A}
-.mk.loc::after{content:"";width:11px;height:11px;border-radius:50%;background:#F5F1E8}
 .hmap{margin:clamp(28px,4vw,48px) 0 0}
 .hmap svg{display:block;width:100%;height:auto}
 .hmap .mt{font-family:var(--serif);font-style:italic;font-size:26px;fill:#34483A}
 .hmap .ml{font-family:var(--serif);font-style:italic;font-size:16px;fill:#4f6663}
 .hmap .lb{font-family:var(--sans);font-size:15px;fill:#343832}
-.hmap .n{font-family:var(--sans);font-size:14px;font-weight:600;fill:#F5F1E8;text-anchor:middle}
+.hmap .n{font-family:var(--sans);font-size:14px;font-weight:600;fill:#F5F1E8;text-anchor:middle;pointer-events:none}
+.hmap .sm{font-family:var(--sans);font-size:12px;fill:#6B6F66}
+.hmap svg{border-radius:6px;background:#F2ECDE;overflow:hidden}
+.pin{cursor:pointer;outline:none}
+.pin>circle{fill:#596B4D;stroke:#F5F1E8;stroke-width:2.5;transition:fill .2s}
+.pin.hl>circle,.pin:focus-visible>circle{fill:#34483A}
+.pin .lab{opacity:0;pointer-events:none;transition:opacity .2s}
+.pin .lab rect{fill:#F5F1E8;stroke:#A5AD91}
+.pin .lab text{font-family:var(--sans);font-size:15px;font-weight:500;fill:#34483A}
+.pin.hl .lab,.pin.on .lab{opacity:1;pointer-events:auto}
+.pin .lab:hover text{text-decoration:underline}
+.wed{cursor:pointer}
+.wed>circle{fill:#34483A;stroke:#F5F1E8;stroke-width:3}
+.wed>circle.dot{fill:#F5F1E8;stroke:none}
+.wed rect{fill:#F5F1E8;stroke:#34483A}
+.wed text{font-family:var(--sans);font-size:15px;font-weight:500;fill:#34483A}
+.wed:hover text{text-decoration:underline}
+.hrow.hl{background:rgba(165,173,145,.18)}
+.hrow.hl .num,.hrow.sel .num{background:var(--forest)}
 .hleg{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:14px;font-size:14px;color:var(--soft)}
 .hleg span{display:inline-flex;align-items:center;gap:8px}
+.hleg .link{margin-left:auto}
 .lg{display:inline-block;width:14px;height:14px}
 .lg.ho{border-radius:50%;background:#596B4D}
-.lg.shu{border-radius:3px;background:#A99B87}
+.lg.shu{width:22px;height:0;border-top:3px dashed #A99B87}
 .lg.loc{background:#34483A;border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
-.hmap a.pin{cursor:pointer;outline:none}
-.hmap a.pin circle,.hmap a.pin path{transition:fill .25s}
-.hmap a.pin:hover circle,.hmap a.pin:focus-visible circle{fill:#34483A}
-.hmap a.pin:hover .lb,.hmap a.pin:focus-visible .lb{fill:#34483A;text-decoration:underline}
-.hsplit{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:clamp(28px,4vw,48px)}
+.hsplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,3.4vw,48px);align-items:start;margin-top:clamp(28px,4vw,48px)}
 .hsplit .hmap{grid-column:2;grid-row:1;position:sticky;top:96px;margin:0}
 .hcols{grid-column:1;grid-row:1;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,3vw,32px)}
-.hsplit .mapframe{height:clamp(460px,64vh,680px)}
-.hmap.live .hleg span{display:none}
-.hrow .go{text-decoration:none}
+.hsplit .hrow .go{text-decoration:none}
 .hrow{cursor:pointer;transition:background .25s}
 .hrow:hover,.hrow.sel{background:rgba(165,173,145,.18)}
 .hrow.sel .num{background:var(--forest)}
 .hrow:focus-visible{outline:2px solid var(--willow);outline-offset:2px}
-.hsel{margin-top:12px;font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;min-height:22px}
-.hsel b{color:var(--forest);font-weight:500}
-.hsel button,.hsel a{font:inherit;color:var(--forest);background:none;border:0;border-bottom:1px solid var(--sage);padding:0;cursor:pointer;text-decoration:none}
 .hgrp>h3{font-size:clamp(30px,3.4vw,44px);font-style:italic;margin-bottom:14px}
 .hgrp .hlist{border-top:1px solid var(--ink)}
 .hgrp .hrow{grid-template-columns:34px minmax(0,1fr) auto;gap:6px 16px;padding:16px 0}
@@ -253,7 +250,7 @@ nav .in{display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px)}
 .hgrp .hrow .meta{font-size:14px;grid-column:2}
 .hgrp .hrow .go{grid-column:3;grid-row:1/3;padding:8px 14px;min-height:40px}
 .hgrp .hrow .num{grid-row:1/3;width:28px;height:28px;border-radius:50%;background:var(--willow);color:var(--ivory);display:grid;place-items:center;font-size:13px;font-weight:600}
-@media(max-width:860px){.hsplit{grid-template-columns:minmax(0,1fr)}.hsplit .hmap{grid-column:1;position:static}.hcols{grid-column:1;grid-row:2}.hsplit .mapframe{height:340px}}
+@media(max-width:860px){.hsplit{grid-template-columns:minmax(0,1fr)}.hsplit .hmap{grid-column:1;position:static}.hcols{grid-column:1;grid-row:2}}
 @media(max-width:520px){.hgrp .hrow{grid-template-columns:34px minmax(0,1fr)}.hgrp .hrow .go{grid-column:2;grid-row:auto;justify-self:start}.hgrp .hrow .meta{grid-column:2}}
 .hlist{border-top:1px solid var(--ink)}
 .hrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:8px 32px;align-items:center;padding:clamp(18px,2.2vw,28px) 0;border-bottom:1px solid var(--line);text-decoration:none;transition:none}
@@ -542,9 +539,9 @@ footer p{margin:0;color:rgba(245,241,232,.78)}
 <p class="kick rv">Übernachten</p>
 <h2 class="rv">Hotels in der Nähe</h2>
 <div class="hsplit"><figure class="hmap rv" id="hmap">
-<div class="mapimg" id="mapimg"><img src="fotos/karte.jpg" alt="Karte (Google Maps) von Borghetto und Valeggio sul Mincio mit der Hochzeitslocation" width="2000" height="1064" loading="lazy"><div id="pins"></div></div>
-<div class="hleg"><span><i class="lg loc"></i>Hochzeitslocation</span><span><i class="lg ho"></i>Hotel</span><a class="link" href="https://www.google.com/maps/d/viewer?mid=1EMN5sU4dJ22TU5meKnY3TSxRslWaZnQ&amp;ll=45.35418647451122%2C10.728553659641591&amp;z=16" target="_blank" rel="noopener">In Google Maps öffnen</a></div>
-<p class="hsel" id="hsel" aria-live="polite"></p></figure>
+<svg id="mapsvg" viewBox="170 52 740 440" role="img" aria-label="Karte von Borghetto und Valeggio sul Mincio mit Hochzeitslocation, Hotels und Shuttle-Route"></svg>
+<div class="hleg"><span><i class="lg loc"></i>Hochzeitslocation</span><span><i class="lg ho"></i>Hotel</span><span><i class="lg shu"></i>Shuttle-Route</span><a class="link" href="https://www.google.com/maps/d/viewer?mid=1EMN5sU4dJ22TU5meKnY3TSxRslWaZnQ&amp;ll=45.35418647451122%2C10.728553659641591&amp;z=16" target="_blank" rel="noopener">In Google Maps öffnen</a></div>
+</figure>
 <div class="hcols" id="hotelList"></div></div>
 <p class="small" style="margin-top:18px">Bucht am besten früh. Preise und Verfügbarkeit bitte beim Buchen prüfen.</p>
 </div>
@@ -746,36 +743,89 @@ $("hotelList").innerHTML = Object.keys(GROUPS).map(g => `<div class="hgrp"><h3 c
   return `<div class="hrow rv" role="button" tabindex="0" data-i="${i}" aria-label="${esc(h.n)} auf der Karte zeigen"><span class="num">${i + 1}</span><div><h3>${esc(h.n)}</h3></div><div class="meta"><b>${esc(h.t)}</b>${esc(h.x)}</div><a class="go" href="${esc(url)}" target="_blank" rel="noopener">Buchen</a></div>`;
 }).join("") + `</div></div>`).join("");
 {
-  /* Karte: Bild der Gegend mit Markierungen (Position in Prozent des Bildes) */
+  /* Karte: gezeichnet im Stil der Website, Lage grob nach Google Maps. Hotels mit Nummern, Hover verbindet Karte und Liste. */
   const LOC = "https://www.google.com/maps/place/La+Finestra+sul+Fiume/@45.357724,10.727433,722m";
-  const PINS = [
-    {x: 43, y: 26, loc: true, t: "La Finestra sul Fiume", url: LOC},
-    {x: 34.15, y: 61.6, n: 2, h: HOTELS[1]},
-    {x: 76.5, y: 80.1, n: 5, h: HOTELS[4]}
-  ];
-  $("pins").innerHTML = PINS.map(p => {
-    const url = p.url || p.h.url, t = p.t || p.h.s;
-    return `<a class="mpin" style="left:${p.x}%;top:${p.y}%" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(t)} öffnen"><span class="mk${p.loc ? " loc" : ""}">${p.n || ""}</span><b>${esc(t)}</b></a>`;
-  }).join("");
-  /* Auf der echten Seite (GitHub Pages) die eigene Google-Karte einbetten; im Vorschaufenster bleibt das Bild */
-  if (/\.github\.io$/.test(location.hostname)) {
-    $("hmap").classList.add("live");
-    $("mapimg").outerHTML = `<iframe class="mapframe" title="Karte mit Hochzeitslocation und Hotels" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/d/embed?mid=1EMN5sU4dJ22TU5meKnY3TSxRslWaZnQ&ll=45.35418647451122%2C10.728553659641591&z=15"></iframe>`;
-  }
-
-  /* Hotel anklicken: auf der Karte anzeigen */
-  const live = /\.github\.io$/.test(location.hostname), hs = $("hsel"), MYMAP = "https://www.google.com/maps/d/embed?mid=1EMN5sU4dJ22TU5meKnY3TSxRslWaZnQ&ll=45.35418647451122%2C10.728553659641591&z=15";
-  const frame = () => document.querySelector(".mapframe");
-  const show = i => {
-    const h = i == null ? null : HOTELS[i];
-    document.querySelectorAll(".hrow").forEach(r => r.classList.toggle("sel", h && +r.dataset.i === i));
-    const q = h ? h.n.replace(/\s[–-]\s.*$/, "") + ", Valeggio sul Mincio" : "";
-    const gm = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
-    hs.innerHTML = h ? `<b>${esc(h.n)}</b>` + `<a href="${gm}" target="_blank" rel="noopener">In Google Maps öffnen ↗</a>` : "";
-    if (h) { if (matchMedia("(max-width: 860px)").matches) $("hmap").scrollIntoView({behavior: "smooth", block: "center"}); }
+  const POS = [[318, 296], [345, 330], [296, 342], [378, 350], [764, 426], [790, 300], [640, 448], [672, 362]];
+  const WED = [430, 138];
+  const P = (d, w, c, extra = "") => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
+  const road = (d, w) => P(d, w + 3.5, "#D8CDB6") + P(d, w, "#FBF9F3");
+  const BASE = (() => {
+    let m = `<rect x="-60" y="-40" width="1120" height="620" fill="#F2ECDE"/>`;
+    m += `<path d="M-60 -40H505V225L500 330L470 345L440 440L480 580H-60Z" fill="#E1E7D3"/>`;
+    m += `<path d="M150 -40H245L262 80L240 165L215 230L150 238L118 200L128 100Z" fill="#F2ECDE"/>`;
+    m += `<path d="M505 -40H705L692 125L652 205L592 218L505 228Z" fill="#D5DFC3"/>`;
+    m += `<path d="M300 470L470 345L512 420L500 580H290Z" fill="#DBE3CB"/>`;
+    m += `<ellipse cx="322" cy="322" rx="62" ry="46" fill="#F2ECDE"/>`;
+    m += `<ellipse cx="318" cy="318" rx="44" ry="32" fill="#EADFCB"/>`;
+    m += `<ellipse cx="690" cy="335" rx="95" ry="62" fill="#EADFCB"/><ellipse cx="830" cy="310" rx="55" ry="26" fill="#EADFCB"/><ellipse cx="640" cy="290" rx="40" ry="28" fill="#EADFCB"/>`;
+    /* Wasser */
+    m += P("M392 -20C340 80 280 170 235 245C205 290 150 330 90 350L-20 368", 3, "#B6C9C6");
+    m += P("M-20 388C80 366 150 352 205 330", 3, "#B6C9C6");
+    m += P("M412 -20C440 40 452 70 442 100C430 130 395 150 378 190C366 220 366 250 360 280", 15, "#B6C9C6");
+    m += P("M360 280C354 318 322 345 290 380C250 420 150 445 40 480L-20 498", 25, "#B6C9C6");
+    m += P("M412 -20C440 40 452 70 442 100C430 130 395 150 378 190C366 220 366 250 360 280", 8, "#C9D8D5");
+    m += P("M360 280C354 318 322 345 290 380C250 420 150 445 40 480L-20 498", 14, "#C9D8D5");
+    return m;
+  })();
+  const STREETS = (() => {
+    let m = "";
+    const minor = ["M700 -40C705 60 690 150 672 215L668 270", "M830 100C810 200 790 280 772 335", "M560 100L640 110", "M720 128C780 118 860 122 940 126", "M600 262L640 330L700 400",
+      "M640 330L740 345", "M880 200L860 310", "M900 330L960 380", "M640 400L760 440", "M700 420L690 520", "M560 300C580 330 600 380 600 440", "M520 442C600 432 680 410 745 380",
+      "M870 380L940 330", "M740 380L700 440", "M290 300L380 332", "M300 358L395 346", "M330 292L345 362", "M470 336L400 346L330 374", "M820 140L1010 160", "M560 360L600 330"];
+    minor.forEach(d => m += road(d, 3.5));
+    ["M-20 328C60 318 140 300 190 240L213 205", "M213 205L365 262L470 330", "M505 -40V90V200C505 240 497 280 490 320L475 338",
+      "M505 225C540 222 565 214 585 213C620 235 660 262 700 292C740 318 765 330 790 336", "M790 336C850 320 930 300 1020 285", "M745 380C820 400 900 430 1020 470", "M700 292C715 330 735 360 745 380"]
+      .forEach(d => m += road(d, 6));
+    m += P("M430 138L505 152", 1.6, "#B9AD94", 'stroke-dasharray="2 5"') + P("M365 262L340 300", 1.6, "#B9AD94", 'stroke-dasharray="2 5"');
+    m += P("M520 60C560 90 600 120 640 190", 1.6, "#A6B58E", 'stroke-dasharray="2 5"') + P("M540 160C580 170 620 190 640 200", 1.6, "#A6B58E", 'stroke-dasharray="2 5"');
+    return m;
+  })();
+  const SHUTTLE = ["M705 297C660 262 620 232 585 213L505 225L503 170L440 142", "M352 338C400 335 445 336 478 334C490 310 496 270 503 225"]
+    .map(d => P(d, 8, "#FBF9F3") + P(d, 3.5, "#A99B87", 'stroke-dasharray="9 7"')).join("");
+  const T = (x, y, t, cls, extra = "") => `<text x="${x}" y="${y}" class="${cls}" text-anchor="middle" ${extra}>${t}</text>`;
+  const NAMES = T(305, 392, "Borghetto", "mt") + T(772, 262, "Valeggio sul Mincio", "mt") + T(228, 150, "Monte Borghetto", "ml") + T(600, 112, "Parco Giardino Sigurtà", "ml", 'fill="#5E7A52"') +
+    T(0, 0, "Fiume Mincio", "ml", 'transform="translate(476 92) rotate(72)" fill="#5C7B78"') + T(365, 250, "Ponte Visconteo", "sm") + T(548, 262, "Shuttle", "sm", 'font-style="italic" fill="#7B6C55"');
+  const mapSvg = k => {
+    let m = BASE + STREETS + SHUTTLE + NAMES;
+    const wl = "La Finestra sul Fiume", lw = wl.length * 7.8 + 26;
+    m += `<a class="wed" href="${LOC}" target="_blank" rel="noopener" aria-label="${wl} öffnen" transform="translate(${WED[0]} ${WED[1]}) scale(${k})"><rect x="${-lw / 2}" y="-47" width="${lw}" height="26" rx="13"/><text x="0" y="-29" text-anchor="middle">${wl}</text><circle r="17"/><circle r="5.5" class="dot"/></a>`;
+    HOTELS.forEach((h, i) => {
+      const [x, y] = POS[i], left = x > 770, url = h.url || "https://www.booking.com/searchresults.de.html?ss=" + encodeURIComponent(h.n + ", Valeggio sul Mincio");
+      const w = h.n.length * 7.6 + 24, x0 = left ? -w - 6 : 6;
+      m += `<g class="pin" data-i="${i}" tabindex="0" role="group" aria-label="${i + 1}. ${esc(h.n)}" transform="translate(${x} ${y}) scale(${k})"><a class="lab" href="${esc(url)}" target="_blank" rel="noopener"><rect x="${x0}" y="-13" width="${w}" height="26" rx="13"/><text x="${x0 + w / 2 + (left ? -5 : 5)}" y="5" text-anchor="middle">${esc(h.n)}</text></a><circle r="13"/><text class="n" y="5">${i + 1}</text></g>`;
+    });
+    return m;
   };
-  $("hotelList").addEventListener("click", e => { if (e.target.closest("a")) return; const r = e.target.closest(".hrow"); if (r) show(+r.dataset.i); });
-  $("hotelList").addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("hrow")) { e.preventDefault(); show(+e.target.dataset.i); } });
+  const svg = $("mapsvg"), rowOf = i => document.querySelector(`.hrow[data-i="${i}"]`);
+  const drawMap = () => {
+    const mob = matchMedia("(max-width: 640px)").matches;
+    svg.setAttribute("viewBox", mob ? "250 62 640 440" : "170 52 740 440");
+    svg.innerHTML = mapSvg(mob ? 1.3 : 1.12);
+  };
+  const hl = (i, on) => {
+    const pin = svg.querySelector(`.pin[data-i="${i}"]`), row = rowOf(i);
+    if (pin) { pin.classList.toggle("hl", on); if (on && pin !== svg.lastElementChild) svg.appendChild(pin); }
+    if (row) row.classList.toggle("hl", on);
+  };
+  svg.addEventListener("mouseover", e => { const p = e.target.closest(".pin"); if (p) hl(+p.dataset.i, true); });
+  svg.addEventListener("mouseout", e => { const p = e.target.closest(".pin"); if (p && !p.contains(e.relatedTarget)) hl(+p.dataset.i, false); });
+  svg.addEventListener("focusin", e => { const p = e.target.closest(".pin"); if (p) hl(+p.dataset.i, true); });
+  svg.addEventListener("focusout", e => { const p = e.target.closest(".pin"); if (p) hl(+p.dataset.i, false); });
+  const pick = i => {
+    const pin = svg.querySelector(`.pin[data-i="${i}"]`), was = pin && pin.classList.contains("on");
+    svg.querySelectorAll(".pin.on").forEach(p => { p.classList.remove("on"); hl(+p.dataset.i, false); });
+    document.querySelectorAll(".hrow.sel").forEach(r => r.classList.remove("sel"));
+    if (pin && !was) { pin.classList.add("on"); hl(i, true); rowOf(i)?.classList.add("sel"); }
+  };
+  svg.addEventListener("click", e => { const p = e.target.closest(".pin"); if (p && !e.target.closest("a")) pick(+p.dataset.i); else if (!p) pick(-1); });
+  svg.addEventListener("keydown", e => { const p = e.target.closest(".pin"); if (p && (e.key === "Enter" || e.key === " ") && e.target === p) { e.preventDefault(); pick(+p.dataset.i); } });
+  const list = $("hotelList");
+  list.addEventListener("mouseover", e => { const r = e.target.closest(".hrow"); if (r && !r.contains(e.relatedTarget)) hl(+r.dataset.i, true); });
+  list.addEventListener("mouseout", e => { const r = e.target.closest(".hrow"); if (r && !r.contains(e.relatedTarget)) hl(+r.dataset.i, false); });
+  list.addEventListener("click", e => { if (e.target.closest("a")) return; const r = e.target.closest(".hrow"); if (r) { pick(+r.dataset.i); if (matchMedia("(max-width: 860px)").matches) $("hmap").scrollIntoView({behavior: "smooth", block: "center"}); } });
+  list.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("hrow")) { e.preventDefault(); pick(+e.target.dataset.i); } });
+  drawMap();
+  matchMedia("(max-width: 640px)").addEventListener("change", drawMap);
 }
 $("steps").innerHTML = STEPS.map(s => `<li class="rv"><span class="t">${esc(s.t || "Zeit folgt")}</span><span class="dot"></span><div><h3>${esc(s.h)}</h3><p>${esc(s.p)}</p></div></li>`).join("");
 
