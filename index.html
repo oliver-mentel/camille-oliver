@@ -750,7 +750,7 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 $("hotelList").innerHTML = Object.keys(GROUPS).map(g => `<div class="hgrp"><h3 class="rv">${GROUPS[g]}</h3><div class="hlist">` + HOTELS.map((h, i) => {
   if (h.g !== g) return "";
   const url = hUrl(h);
-  return `<div class="hrow rv" role="button" tabindex="0" data-i="${i}" aria-label="${esc(h.n)} auf der Karte zeigen"><span class="num">${i + 1}</span><div><h3>${esc(h.n)}</h3></div><div class="meta"><b>${esc(h.t)}</b>${esc(h.x)}</div><a class="go" href="${esc(url)}" target="_blank" rel="noopener">Buchen</a></div>`;
+  return `<div class="hrow rv" role="button" tabindex="0" data-i="${i}" aria-label="${esc(h.n)} auf der Karte zeigen"><span class="num">${i + 1}</span><div><h3>${esc(h.n)}</h3></div><div class="meta"><b>${esc(h.t)}</b></div><a class="go" href="${esc(url)}" target="_blank" rel="noopener">Buchen</a></div>`;
 }).join("") + `</div></div>`).join("");
 {
   /* Karte: gezeichnet im Stil der Website, Lage grob nach Google Maps. Hotels mit Nummern, Hover verbindet Karte und Liste. */
