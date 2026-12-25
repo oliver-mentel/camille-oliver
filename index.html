@@ -1023,6 +1023,15 @@ const relayout = () => { layout(); onScroll(); };
 addEventListener("resize", relayout);
 const stageRO = new ResizeObserver(() => { layout(); onScroll(); });
 stageRO.observe(win);
+/* Chrome wirft die grosse, stark vergrösserte Fensterszene aus dem Grafikspeicher, sobald man weit unten ist, und zeichnet sie beim Zurückscrollen fehlerhaft neu (Streifen, grüne Fläche statt Foto).
+   Darum: weit ausserhalb des Bildschirms wird die Bühne ausgeblendet und beim Zurückkommen frisch aufgebaut. */
+if (!calm && "IntersectionObserver" in window) {
+  new IntersectionObserver(es => {
+    const near = es[es.length - 1].isIntersecting;
+    if (near) { stage.style.visibility = ""; void stage.offsetHeight; heroMove(); }
+    else stage.style.visibility = "hidden";
+  }, {rootMargin: "70% 0px 70% 0px"}).observe(hero);
+}
 document.fonts?.ready.then(relayout);
 relayout();
 
