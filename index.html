@@ -39,7 +39,7 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--willow);outline-offset:3px}
 
 /* Navigation: erscheint nach dem Fenster */
-nav{position:fixed;inset:0 0 auto;z-index:30;background:rgba(245,241,232,.9);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line);opacity:0;transform:translateY(-100%);transition:opacity .6s ease,transform .6s var(--ease)}
+nav{position:fixed;inset:0 0 auto;z-index:30;background:rgba(245,241,232,.95);box-shadow:0 1px 0 var(--line);opacity:0;transform:translateY(-100%);transition:opacity .6s ease,transform .6s var(--ease)}
 nav.show{opacity:1;transform:none}
 nav .in{display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px)}
 .brand{font-family:var(--serif);font-size:24px;text-decoration:none;white-space:nowrap;padding-block:12px}
@@ -134,7 +134,7 @@ nav .in{display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px)}
 .fwil{animation:gust 13s ease-in-out infinite}
 @keyframes gust{0%,100%{transform:translateX(0)}45%{transform:translateX(1.1%)}70%{transform:translateX(-.5%)}}
 .hud{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:0 max(4vw,16px) clamp(16px,3svh,28px)}
-.hud .snd{background:rgba(245,241,232,.6);backdrop-filter:blur(6px)}
+.hud .snd{background:rgba(245,241,232,.82)}
 .cue{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--soft)}
 .cue i{display:block;width:1px;height:40px;background:var(--soft);transform-origin:top;animation:cue 2.4s ease-in-out infinite}
 @keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
